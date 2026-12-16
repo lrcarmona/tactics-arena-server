@@ -481,8 +481,18 @@
     if (team !== state.turn) return { ok: false, error: 'No es tu turno.' };
     if (accion.type === 'endTurn') {
       var movida = state.movedUnitId ? unidad(state, state.movedUnitId) : null;
-      if (movida && accion.facing !== undefined) movida.facing = accion.facing;
-      if (movida) movida.recuperacion = CLASSES[movida.tipo].recuperacion;
+      if (!movida && accion.unitId) {
+        var defensora = unidad(state, accion.unitId);
+        if (defensora && defensora.vivo && defensora.team === team &&
+            listaParaActuar(defensora)) movida = defensora;
+      }
+      if (movida && accion.facing !== undefined &&
+          [0, 1, 2, 3].indexOf(accion.facing) >= 0) movida.facing = accion.facing;
+      if (movida) {
+        movida.recuperacion = CLASSES[movida.tipo].recuperacion;
+        state.log.push(etiqueta(movida) + ' queda defendiendo hacia el ' +
+          NOMBRES_DIR[movida.facing] + '.');
+      }
       state.log.push('El equipo ' + nombreEquipo(team) + ' pasa su turno.');
       pasarTurno(state);
       return { ok: true };
