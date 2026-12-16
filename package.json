@@ -1,0 +1,1 @@
+{"description":"Servidor de salas en línea de Tactics Arena. Sin dependencias.","engines":{"node":">=18"},"main":"server.js","name":"tactics-arena-server","private":true,"scripts":{"start":"node server.js","test":"node test.js"},"version":"1.0.0"}
