@@ -1,32 +1,43 @@
-# Servidor de Tactics Arena — listo para subir
+# Servidor de Tactics Arena en línea
 
-Node sin dependencias. Salas en línea con código corto, turnos validados
-en el servidor. Probado: `node test.js` → 37/37.
+Node sin dependencias. Salas con código corto, estado compartido por
+polling y turnos/acciones validados en el servidor con la misma lógica
+del juego (`game.js`, copia de `../app/assets/game.js`).
 
-## Cómo ponerlo en línea (Render gratis)
+## Probar
 
-Render NO sube un zip suelto: lee el código desde un repositorio de GitHub.
-Esta carpeta ya está en la raíz correcta (render.yaml, package.json y
-server.js al mismo nivel).
+    node test.js     # lógica + colección + servidor (18 pruebas)
+    node server.js   # escucha en PORT (3000 por defecto)
 
-1. Crear un repositorio nuevo en GitHub (ej. `tactics-arena-server`),
-   privado o público, y subir TODOS los archivos de esta carpeta.
-   - En la web de GitHub: New repository → "uploading an existing file"
-     y arrastrar estos archivos.
-2. En render.com crear cuenta gratis (puede ser con GitHub).
-3. En Render: New → Web Service → elegir el repositorio `tactics-arena-server`.
-   - Build Command: `true`  (o dejar el que ponga el Blueprint)
-   - Start Command: `node server.js`
-   - Plan: Free
-4. Create Web Service. Cuando diga **Live**, la URL será algo como
-   `https://tactics-arena-server.onrender.com`
-5. Pegar esa URL en la app (modo En línea → Servidor), en tu teléfono y
-   en el de tu hermano. Crear sala, compartir el código de 5 letras,
-   ¡a jugar!
+## Desplegar gratis (Render, igual que SaborEs en Ruta)
 
-Notas honestas: en el plan gratis el servidor se duerme sin uso
-(la primera conexión tarda ~1 minuto) y las salas viven en memoria;
-si reinicia, las partidas en curso se pierden. La colección de piezas
-especiales vive en el teléfono de cada jugador.
+1. Crear cuenta gratis en Render con el correo de Luis.
+2. Nuevo Web Service desde esta carpeta `server/` (ya trae `render.yaml`).
+3. Render da una URL pública tipo `https://tactics-arena.onrender.com`.
+4. Pegar esa URL en la app, modo En línea, y crear/unirse a una sala.
 
-Probar en local: `node test.js` y `node server.js` (puerto 3000).
+Notas honestas: en el plan gratis el servidor se duerme sin uso (la
+primera conexión tarda ~1 minuto) y las salas viven en memoria, así que
+si el servidor reinicia, las partidas en curso se pierden. La colección
+de piezas especiales vive en el teléfono de cada jugador (localStorage);
+el servidor no guarda cuentas, solo valida que el equipo enviado sea
+válido y que cada acción sea legal.
+
+## Tipos de sala (v2.0)
+- `POST /api/rooms` acepta `tipoJuego`: `normal` (10 vs 10), `rapida`
+  (6 vs 6, reloj 30s, límite 40 rondas) y `porTiempo`, más `temporizador`
+  en segundos (0, 15 bullet, 60 rápida, 90 o 86400 diaria).
+- Flujo: crear sala → el rival se une (`deploying`) → cada jugador envía
+  `POST /api/rooms/:code/deploy` con su despliegue en su zona → cuando
+  ambos están listos empieza la batalla (`playing`), primer turno al azar.
+- La revancha (`restart`) vuelve a la fase de despliegue.
+
+## Super usuario y Google/Facebook (v2.6)
+- El correo luisr.carmona@gmail.com queda super usuario en el servidor
+  (registro, login por correo/teléfono o Google), con switch a usuario
+  normal en la app. Sin botón de admin ni PIN.
+- Google/Facebook reales: define en Render GOOGLE_CLIENT_ID,
+  GOOGLE_CLIENT_SECRET, FACEBOOK_APP_ID, FACEBOOK_APP_SECRET y PUBLIC_URL
+  (URL pública HTTPS). Rutas: /auth/google, /auth/facebook, callbacks y
+  POST /api/auth/oauth/exchange con el código corto. Sin credenciales
+  responden 501 no_configurado y la app lo explica sin fingir acceso.

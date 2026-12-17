@@ -1,4 +1,7 @@
-// Colección de piezas especiales: se ganan en eventos/retos, como antes.
+// Colección de la arena: la cuenta registrada acumula puntos por
+// victorias y desbloquea unidades avanzadas en la tienda; las élite
+// (dragones y especiales) son para miembros Gold. Sin cobro real:
+// Gold se activa con puntos ganados jugando.
 // Lógica pura (app + pruebas). La app la guarda en localStorage del teléfono.
 (function (global) {
   'use strict';
@@ -11,9 +14,134 @@
   };
   var ESPECIALES = Object.keys(RETOS);
 
+  // Catálogo de campeones. Los de la hueste inicial son libres;
+  // avanzadas con puntos; élite solo para miembros Gold (+ puntos).
+  var CATALOGO = {
+    torrebarrera: { nivel: 'avanzada', precio: 300 },
+    espiritu:     { nivel: 'avanzada', precio: 300 },
+    golemlodo:    { nivel: 'avanzada', precio: 350 },
+    furgon:       { nivel: 'avanzada', precio: 400 },
+    torrerayo:    { nivel: 'avanzada', precio: 450 },
+    golememboscada:{ nivel: 'avanzada', precio: 500 },
+    jinete:       { nivel: 'elite', precio: 700 },
+    bruja:        { nivel: 'elite', precio: 800 },
+    golemhielo:   { nivel: 'elite', precio: 900 },
+    dragontirano: { nivel: 'elite', precio: 1000 },
+    dragon:       { nivel: 'elite', precio: 1200 }
+  };
+  var PRECIO_GOLD = 1500; // puntos, sin dinero real
+  // Temporadas como el original: cada mes calendario es una
+  // temporada; al cambiar, puntos, Gold y desbloqueos se reinician
+  // (queda el historial). Válido en todos los modos de juego.
+  var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio',
+    'agosto','septiembre','octubre','noviembre','diciembre'];
+  function temporadaDe(fecha) {
+    var d = fecha || new Date();
+    return { clave: d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0'),
+      nombre: 'Temporada ' + MESES[d.getMonth()] + ' ' + d.getFullYear(),
+      fin: new Date(d.getFullYear(), d.getMonth()+1, 1) };
+  }
+  function asegurarTemporada(col, fecha) {
+    var t = temporadaDe(fecha);
+    if (!col.temporada) { col.temporada = t.clave; return false; }
+    if (col.temporada === t.clave) return false;
+    col.historialTemporadas = col.historialTemporadas || [];
+    col.historialTemporadas.push({ temporada: col.temporada,
+      puntos: col.puntos || 0, gold: !!col.gold,
+      desbloqueadas: (col.desbloqueadas || []).slice(),
+      victoriasTemporada: col.victoriasTemporada || 0 });
+    col.reinicioTemporada = { de: col.temporada, a: t.clave,
+      nombre: t.nombre };
+    col.temporada = t.clave;
+    col.puntos = 0; col.gold = false; col.desbloqueadas = [];
+    col.victoriasTemporada = 0; col.ultimosPuntos = 0;
+    return true;
+  }
+  function asegurarPuntos(col) {
+    if (!col.desbloqueadas) col.desbloqueadas = [];
+    if (!col.desactivadas) col.desactivadas = [];
+    if (col.puntos === undefined) {
+      // Retroactivo: las victorias ya ganadas cuentan como puntos.
+      col.puntos = (col.victorias || 0) * 100 +
+        (col.victoriasDificil || 0) * 50 + (col.sinPerder || 0) * 50;
+    }
+    if (col.gold === undefined) col.gold = false;
+    asegurarTemporada(col);
+    return col;
+  }
+  function esDesbloqueable(tipo) { return !!CATALOGO[tipo]; }
+  function puedeUsar(col, tipo) {
+    asegurarPuntos(col);
+    if (col.desactivadas.indexOf(tipo) >= 0) return false;
+    if (!CATALOGO[tipo]) return true; // básica libre
+    return col.desbloqueadas.indexOf(tipo) >= 0;
+  }
+  // Super usuario: activar o quitar cualquier pieza a una cuenta,
+  // también las básicas (quedan en desactivadas) y las élite sin Gold.
+  function activarPiezaSuper(col, tipo, activa) {
+    asegurarPuntos(col);
+    col.desactivadas = col.desactivadas.filter(function (t) { return t !== tipo; });
+    if (activa) {
+      if (CATALOGO[tipo] && col.desbloqueadas.indexOf(tipo) < 0) {
+        col.desbloqueadas.push(tipo);
+      }
+    } else {
+      col.desbloqueadas = col.desbloqueadas.filter(function (t) { return t !== tipo; });
+      col.desactivadas.push(tipo);
+    }
+    return { ok: true, activa: puedeUsar(col, tipo) };
+  }
+  // Super usuario: dar o quitar oro (monedas) y diamantes (gemas).
+  function ajustarSaldoSuper(col, campo, cantidad) {
+    if (campo !== 'monedas' && campo !== 'gemas') return { error: 'Saldo no válido.' };
+    if (col[campo] === undefined) col[campo] = campo === 'monedas' ? 100 : 5;
+    col[campo] = Math.max(0, col[campo] + (Math.round(+cantidad) || 0));
+    return { ok: true, saldo: col[campo] };
+  }
+  function puntosPorPartida(col, datos) {
+    if (datos.registrada === false) return 0; // invitado no acumula
+    var pts = datos.gano ? 100 : (datos.empate ? 25 : 10);
+    if (datos.gano && datos.dificultad === 'dificil') pts += 50;
+    if (datos.gano && datos.sinPerder) pts += 50;
+    if (datos.gano && datos.modo === 'online') pts += 50;
+    if (col.gold) pts = Math.round(pts * 1.5); // Gold: +50%
+    return pts;
+  }
+  function comprarPieza(col, tipo, registrada) {
+    asegurarPuntos(col);
+    var item = CATALOGO[tipo];
+    if (!item) return { error: 'Esa pieza ya es básica y libre.' };
+    if (registrada === false) return { error: 'Crea tu cuenta o inicia sesión: solo la cuenta registrada acumula puntos y desbloquea piezas.' };
+    if (col.desbloqueadas.indexOf(tipo) >= 0) return { ok: true, yaEraTuya: true };
+    if (item.nivel === 'elite' && !col.gold) {
+      return { error: 'Pieza élite: primero activa tu membresía Gold con ' +
+        PRECIO_GOLD + ' puntos (sin cobro real).' };
+    }
+    if (col.puntos < item.precio) {
+      return { error: 'Te faltan ' + (item.precio - col.puntos) +
+        ' puntos. Gana partidas: +100 por victoria.' };
+    }
+    col.puntos -= item.precio;
+    col.desbloqueadas.push(tipo);
+    return { ok: true, precio: item.precio };
+  }
+  function activarGold(col, registrada) {
+    asegurarPuntos(col);
+    if (registrada === false) return { error: 'Crea tu cuenta o inicia sesión para ser miembro Gold.' };
+    if (col.gold) return { ok: true, yaEraGold: true };
+    if (col.puntos < PRECIO_GOLD) {
+      return { error: 'Te faltan ' + (PRECIO_GOLD - col.puntos) +
+        ' puntos para Gold. Gana partidas: +100 por victoria, sin cobro real.' };
+    }
+    col.puntos -= PRECIO_GOLD;
+    col.gold = true;
+    return { ok: true };
+  }
+
+
   function crearColeccion() {
     return {
-      desbloqueadas: [], monedas: 100, gemas: 5, cosmeticos: [], marco: '', ultimaRecompensa: '', partidas: 0, victorias: 0, derrotas: 0, victoriasIA: 0,
+      desbloqueadas: [], puntos: 0, gold: false, temporada: '', victoriasTemporada: 0, historialTemporadas: [], monedas: 100, gemas: 5, cosmeticos: [], marco: '', ultimaRecompensa: '', partidas: 0, victorias: 0, derrotas: 0, victoriasIA: 0,
       victoriasDificil: 0, sinPerder: 0, racha: 0, mejorRacha: 0, eventos: {}, porModo: {}, torneos: 0
     };
   }
@@ -51,7 +179,11 @@
   // datos: {gano:bool, modo:'ia'|'local'|'online', dificultad:'facil'|'normal'|'dificil',
   //         sinPerder:bool, fecha:Date}
   function registrarPartida(col, datos) {
+    asegurarPuntos(col); asegurarTemporada(col, datos.fecha);
     col.partidas = (col.partidas || 0) + 1;
+    if (datos.gano && datos.registrada !== false) col.victoriasTemporada = (col.victoriasTemporada||0)+1;
+    col.ultimosPuntos = puntosPorPartida(col, datos);
+    col.puntos += col.ultimosPuntos;
     if (col.monedas === undefined) col.monedas = 100;
     if (col.gemas === undefined) col.gemas = 5;
     col.monedas += datos.gano ? 50 : (datos.empate ? 20 : 10);
@@ -90,7 +222,7 @@
     } else if (!datos.empate && ['ia','online','rapida','torneo'].indexOf(datos.modo) >= 0) {
       col.racha = 0;
     }
-    ESPECIALES.forEach(function (tipo) {
+    if (datos.registrada !== false) ESPECIALES.forEach(function (tipo) {
       var p = progreso(col, tipo);
       if (p.actual >= p.meta) desbloquear(tipo);
     });
@@ -120,11 +252,14 @@
 
   // Torneo contra la IA por rondas: ganarlo desbloquea una especial al azar
   // entre las bloqueadas (o suma puntos si ya están todas).
-  function registrarTorneo(col) {
+  function registrarTorneo(col, registrada) {
+    asegurarPuntos(col);
+    if (registrada !== false) col.puntos += col.gold ? 450 : 300;
     col.torneos = (col.torneos || 0) + 1;
     if (col.monedas === undefined) col.monedas = 100;
     if (col.gemas === undefined) col.gemas = 5;
     col.monedas += 150; col.gemas += 3;
+    if (registrada === false) return null;
     var bloqueadas = ESPECIALES.filter(function (t) {
       return col.desbloqueadas.indexOf(t) < 0;
     });
@@ -137,7 +272,13 @@
   var api = {
     RETOS: RETOS, ESPECIALES: ESPECIALES, crearColeccion: crearColeccion,
     eventoDeSemana: eventoDeSemana, progreso: progreso, registrarPartida: registrarPartida,
-    ranking: ranking, logros: logros, registrarTorneo: registrarTorneo
+    ranking: ranking, logros: logros, registrarTorneo: registrarTorneo,
+    CATALOGO: CATALOGO, PRECIO_GOLD: PRECIO_GOLD,
+    asegurarPuntos: asegurarPuntos, esDesbloqueable: esDesbloqueable,
+    puedeUsar: puedeUsar, puntosPorPartida: puntosPorPartida,
+    comprarPieza: comprarPieza, activarGold: activarGold,
+    temporadaDe: temporadaDe, asegurarTemporada: asegurarTemporada,
+    activarPiezaSuper: activarPiezaSuper, ajustarSaldoSuper: ajustarSaldoSuper
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.TacticsColeccion = api;
