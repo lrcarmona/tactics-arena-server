@@ -82,7 +82,7 @@ function responder(res, status, obj) {
 function leerBody(req) {
   return new Promise((resolve) => {
     let data = '';
-    req.on('data', (c) => { data += c; if (data.length > 100000) req.destroy(); });
+    req.on('data', (c) => { data += c; if (data.length > 1200000) req.destroy(); }); // notas de voz
     req.on('end', () => {
       try { resolve(JSON.parse(data || '{}')); } catch { resolve({}); }
     });
@@ -487,8 +487,18 @@ const server = http.createServer(async (req, res) => {
     const quien = jugadorPorToken(sala, body.token);
     if (!quien) return responder(res, 403, { error: 'Token no válido para esta sala.' });
     const texto = String(body.texto || '').trim().slice(0, 200);
-    if (!texto) return responder(res, 400, { error: 'Mensaje vacío.' });
-    sala.chat.push({ nombre: quien.jugador.nombre, texto });
+    // 8.17 chat de voz: nota de voz en data URL de audio (máx. ~660 KB)
+    const voz = (typeof body.voz === 'string' &&
+      /^data:audio\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+$/.test(body.voz) &&
+      body.voz.length <= 900000) ? body.voz : null;
+    if (!texto && !voz) return responder(res, 400, { error: 'Mensaje vacío.' });
+    const mensaje = { nombre: quien.jugador.nombre,
+      texto: texto || '🎤 Nota de voz' };
+    if (voz) {
+      mensaje.voz = voz;
+      mensaje.dur = Math.min(30, Math.max(0, Number(body.dur) || 0));
+    }
+    sala.chat.push(mensaje);
     if (sala.chat.length > 60) sala.chat = sala.chat.slice(-60);
     sala.version++;
     return responder(res, 200, vistaSala(sala, body.token));

@@ -40,7 +40,7 @@
     mago: { nombre: 'Nahual de Tezcatlipoca', clase: 'Mago del espejo', arma: 'Espejo de obsidiana humeante', icono: '🪞', rol: 'Mago', iconoClase: '🔮', limite: 2, limiteRapida: 1, vida: 19, movimiento: 2, alcance: 2, dano: 12,
       tipoAtaque: 'magico', armaduraFisica: 0, armaduraMagica: 4, recuperacion: 2,
       desc: 'Nahual al servicio de Tezcatlipoca, el Espejo Humeante. En su espejo de obsidiana ve el destino de los enemigos y lo quiebra en cruz.',
-      habilidad: { nombre: 'Espejo humeante', enfriamiento: 3, desc: 'Poder 22 al enemigo elegido y Poder 10 a los enemigos en la cruz de 5.' } },
+      habilidad: { nombre: 'Espejo humeante', enfriamiento: 3, desc: 'Poder 22 al enemigo elegido y Poder 10 a TODOS en la cruz de 5 (aliados también).' } },
     clerigo: { nombre: 'Ticitl de Xochiquetzal', clase: 'Clérigo · soporte', arma: 'Canto de flores de Xochiquetzal que recorre toda la arena', icono: '🌺', rol: 'Sanador', iconoClase: '✚', limite: 1, limiteRapida: 1, vida: 23, movimiento: 3, alcance: 0, dano: 0, cura: 6, curaHabilidad: 10,
       tipoAtaque: 'magico', armaduraFisica: 1, armaduraMagica: 3, recuperacion: 2,
       desc: 'Ticitl, partera y curandera de Xochiquetzal. Su canto de flores recorre toda la arena por el viento del lago y cierra las heridas de su casa, estén donde estén.',
@@ -48,15 +48,15 @@
     golem: { nombre: 'Guardián de Piedra', clase: 'Gólem de piedra', arma: 'Puños de piedra tallada', icono: '🗿', rol: 'Gólem', iconoClase: '🪨', limite: 2, limiteRapida: 1, vida: 54, movimiento: 2, alcance: 1, dano: 12,
       tipoAtaque: 'fisico', armaduraFisica: 7, armaduraMagica: 0, bloqueo: 20, recuperacion: 3,
       desc: 'Guardián tallado en la piedra del Templo Mayor, con serpientes de Coatlicue en el pecho. Junto a él, los aliados se sienten protegidos por la montaña.',
-      habilidad: { nombre: 'Temblor de la tierra', enfriamiento: 3, desc: 'Poder 12 a todos los enemigos en los 8 cuadros que lo rodean.' } },
+      habilidad: { nombre: 'Temblor de la tierra', enfriamiento: 3, desc: 'Poder 12 a TODOS en los 8 cuadros que lo rodean (aliados también).' } },
     asesino: { nombre: 'Itzpapálotl', clase: 'Asesino · ataque múltiple', arma: 'Cuchillos gemelos de obsidiana', icono: '🦋', rol: 'Asesino', iconoClase: '🗡️', limite: 2, limiteRapida: 1, vida: 17, movimiento: 4, alcance: 1, dano: 10,
       tipoAtaque: 'fisico', armaduraFisica: 1, armaduraMagica: 1, recuperacion: 1,
-      desc: 'Itzpapálotl, la mariposa de obsidiana que bajó de Tamoanchan. Gira entre los enemigos y sus cuchillos gemelos alcanzan a todos los que la rodean.',
-      habilidad: { nombre: 'Ataque múltiple de obsidiana', enfriamiento: 3, desc: 'Poder 14 a TODOS los enemigos en los 8 cuadros que rodean a Itzpapálotl. Si es tu única Itzpapálotl y le quedan menos de 4 de vida, puede explotar: 99 de daño sin armadura en cruz de 5 y ella cae.' } },
+      desc: 'Itzpapálotl, la mariposa de obsidiana que bajó de Tamoanchan. Gira entre los enemigos y sus cuchillos gemelos alcanzan a los de sus 4 lados.',
+      habilidad: { nombre: 'Ataque múltiple de obsidiana', enfriamiento: 3, desc: 'Poder 14 a TODOS en los 4 cuadros pegados a sus lados (aliados también; las diagonales no). Si le quedan menos de 4 de vida, gana la habilidad de explotar: 99 de daño sin armadura a TODOS los de su alrededor (los 8 cuadros que la rodean, aliados también) y ella cae.' } },
     piromante: { nombre: 'Xiuhtecuhtli', clase: 'Piromante · fuego en área', arma: 'Brasero de fuego turquesa', icono: '🔥', rol: 'Piromante', iconoClase: '🔥', limite: 2, limiteRapida: 1, vida: 20, movimiento: 2, alcance: 3, dano: 9,
       tipoAtaque: 'magico', armaduraFisica: 0, armaduraMagica: 2, recuperacion: 2,
       desc: 'Xiuhtecuhtli, señor del fuego turquesa que arde en el centro del mundo. Su brasero cae en cruz de 5 cuadros y castiga a los que se agrupan.',
-      habilidad: { nombre: 'Brasero turquesa', enfriamiento: 3, desc: 'Fuego en cruz de 5 cuadros: Poder 15 al objetivo y a los enemigos en sus 4 lados.' } },
+      habilidad: { nombre: 'Brasero turquesa', enfriamiento: 3, desc: 'Fuego en cruz de 5 cuadros: Poder 15 al objetivo y a TODOS en sus 4 lados (aliados también).' } },
     encantadora: { nombre: 'Xochipilli', clase: 'Encantadora · control', arma: 'Canto que potencia aliados y les recupera el turno', icono: '🌼', rol: 'Encantadora', iconoClase: '💫', limite: 1, limiteRapida: 1, vida: 20, movimiento: 3, alcance: 3, dano: 6,
       tipoAtaque: 'magico', armaduraFisica: 0, armaduraMagica: 4, recuperacion: 2,
       desc: 'Xochipilli, príncipe de las flores y el canto. No hiere: su música da fuerza a un aliado y le devuelve el turno, como el amanecer devuelve el día.',
@@ -65,15 +65,15 @@
     dragon: { nombre: 'Quetzalcóatl', clase: 'Dragón mago · vuela', arma: 'Aliento de viento en línea', icono: '🐍', rol: 'Dragón mago', iconoClase: '🐉', limite: 1, limiteRapida: 1, vida: 40, movimiento: 4, alcance: 2, dano: 11, especial: true, vuela: true,
       tipoAtaque: 'magico', armaduraFisica: 3, armaduraMagica: 3, bloqueo: 10, recuperacion: 3,
       desc: 'Quetzalcóatl, la Serpiente Emplumada que trajo el viento y el calendario. Vuela sobre la arena y su aliento barre en línea recta.',
-      habilidad: { nombre: 'Aliento de viento', enfriamiento: 3, desc: 'Poder 28 en línea recta a todos los enemigos hasta 3 casillas.' } },
-    bruja: { nombre: 'Mictecacíhuatl', clase: 'Bruja de magia oscura', arma: 'Espinas negras en línea recta', icono: '💀', rol: 'Bruja', iconoClase: '🌑', limite: 1, limiteRapida: 1, vida: 18, movimiento: 3, alcance: 3, dano: 7, especial: true,
+      habilidad: { nombre: 'Aliento de viento', enfriamiento: 3, desc: 'Poder 28 en línea recta a TODOS hasta 3 casillas (aliados también).' } },
+    bruja: { nombre: 'Mictecacíhuatl', clase: 'Bruja de magia oscura', arma: 'Espinas negras en línea recta', icono: '💀', rol: 'Bruja', iconoClase: '🌑', limite: 1, limiteRapida: 1, vida: 18, movimiento: 3, alcance: 4, dano: 7, especial: true,
       tipoAtaque: 'magico', armaduraFisica: 0, armaduraMagica: 5, recuperacion: 2,
-      desc: 'Mictecacíhuatl, señora del Mictlán, la tierra de los muertos. Sus espinas negras viajan en línea recta y envenenan a los alineados.',
-      habilidad: { nombre: 'Espinas negras del Mictlán', enfriamiento: 3, desc: 'Espinas en línea recta hasta 3: Poder 14 y veneno (5 por turno, 2 turnos) a todos los enemigos alineados.' } },
+      desc: 'Mictecacíhuatl, señora del Mictlán, la tierra de los muertos. Sus espinas negras viajan en línea recta 4 cuadros y envenenan a todos los alineados.',
+      habilidad: { nombre: 'Espinas negras del Mictlán', enfriamiento: 3, desc: 'Espinas en línea recta hasta 4: Poder 14 y veneno (5 por turno, 2 turnos) a TODOS los alineados (aliados también).' } },
     golemhielo: { nombre: 'Tláloc', clase: 'Gólem de hielo y lluvia', arma: 'Tridente de lluvia helada', icono: '🌧', rol: 'Gólem de hielo', iconoClase: '❄️', limite: 1, limiteRapida: 1, vida: 46, movimiento: 2, alcance: 2, dano: 0, especial: true,
       tipoAtaque: 'fisico', armaduraFisica: 6, armaduraMagica: 2, bloqueo: 15, recuperacion: 3,
       desc: 'Tláloc, señor de la lluvia que vive en el monte. No hiere: congela a los enemigos con su tormenta y les roba el próximo turno.',
-      habilidad: { nombre: 'Tormenta de Tláloc', enfriamiento: 3, desc: 'Tormenta en cruz de 5 cuadros a alcance 2: congela al objetivo y a los enemigos en sus 4 lados (pierden su próximo turno y se mueven menos). Sin daño directo.' } },
+      habilidad: { nombre: 'Tormenta de Tláloc', enfriamiento: 3, desc: 'Tormenta en cruz de 5 cuadros a alcance 2: congela a TODOS en la cruz, objetivo y sus 4 lados (aliados también) (pierden su próximo turno y se mueven menos). Sin daño directo.' } },
     jinete: { nombre: 'Xólotl', clase: 'Jinete de bestia', arma: 'Macuahuitl sobre su xoloitzcuintle', icono: '🐕', rol: 'Jinete', iconoClase: '🐾', limite: 1, limiteRapida: 1, vida: 29, movimiento: 4, alcance: 1, dano: 10, especial: true,
       tipoAtaque: 'fisico', armaduraFisica: 3, armaduraMagica: 1, bloqueo: 10, recuperacion: 2,
       desc: 'Xólotl, el que guía a las almas con su xoloitzcuintle. Cruza la arena a toda velocidad y carga contra quien se le ponga enfrente.',
@@ -83,10 +83,10 @@
       tipoAtaque: 'fisico', armaduraFisica: 8, armaduraMagica: 4, bloqueo: 30, recuperacion: 2,
       desc: 'Altar de jade levantado en la orilla del tlachco. No se mueve: su barrera protege a los aliados pegados y corta el avance y la visión.',
       habilidad: { nombre: 'Muro de jade', enfriamiento: 3, desc: 'Bloquea: aliados pegados +30 de Armadura y enemigos pegados ralentizados. Sin daño directo.' } },
-    torrerayo: { nombre: 'Altar del Relámpago', clase: 'Altar de Ehécatl · rayo', arma: 'Rayo eléctrico de Ehécatl a distancia', icono: '⚡', rol: 'Torre relámpago', iconoClase: '⚡', limite: 1, limiteRapida: 1, vida: 26, movimiento: 0, alcance: 4, dano: 11, inmovil: true, ward: true,
+    torrerayo: { nombre: 'Altar del Relámpago', clase: 'Altar de Ehécatl · rayo', arma: 'Rayo eléctrico de Ehécatl a distancia', icono: '⚡', rol: 'Torre relámpago', iconoClase: '⚡', limite: 1, limiteRapida: 1, vida: 26, movimiento: 0, alcance: 4, dano: 11, inmovil: true, ward: true, danoVerdadero: true,
       tipoAtaque: 'magico', armaduraFisica: 2, armaduraMagica: 3, recuperacion: 2,
       desc: 'Altar consagrado a Ehécatl, el viento que anuncia la lluvia. Desde su cristal turquesa lanza rayos a lo lejos, sin moverse de su sitio.',
-      habilidad: { nombre: 'Descarga del cielo', enfriamiento: 3, desc: 'A alcance 4: Poder 30 al objetivo y Poder 15 a los enemigos en la cruz de 5.' } },
+      habilidad: { nombre: 'Descarga del cielo', enfriamiento: 3, desc: 'A alcance 4: Poder 30 de daño verdadero al objetivo y Poder 15 verdadero a TODOS en la cruz de 5 (aliados también). No se puede bloquear: la armadura no lo reduce.' } },
     dragontirano: { nombre: 'Cipactli', clase: 'Dragón tirano', arma: 'Fauces primordiales', icono: '🐊', rol: 'Dragón tirano', iconoClase: '🦖', limite: 1, limiteRapida: 1, vida: 44, movimiento: 3, alcance: 1, dano: 13,
       tipoAtaque: 'fisico', armaduraFisica: 5, armaduraMagica: 2, bloqueo: 10, recuperacion: 3,
       desc: 'Cipactli, la bestia primordial de la que se hizo la tierra. Sus fauces no perdonan: mucha vida, daño brutal cuerpo a cuerpo.',
@@ -98,11 +98,11 @@
     espiritu: { nombre: 'Chaneque de Humo', clase: 'Espíritu venenoso', arma: 'Humo venenoso a distancia corta', icono: '👻', rol: 'Espíritu venenoso', iconoClase: '☠️', limite: 1, limiteRapida: 1, vida: 16, movimiento: 4, alcance: 2, dano: 6,
       tipoAtaque: 'magico', armaduraFisica: 0, armaduraMagica: 3, recuperacion: 1,
       desc: 'Chaneque de humo que escapa de los manantiales. Rápido y frágil, su humo venenoso enferma a quien toca.',
-      habilidad: { nombre: 'Nube venenosa', enfriamiento: 3, desc: 'A alcance 3: Poder 8 y veneno al objetivo y a los enemigos en la cruz de 5.' } },
+      habilidad: { nombre: 'Nube venenosa', enfriamiento: 3, desc: 'A alcance 3: Poder 8 y veneno a TODOS en la cruz de 5 (aliados también).' } },
     golemlodo: { nombre: 'Guardián de Lodo', clase: 'Gólem de lodo', arma: 'Puños de lodo que atrapan', icono: '🟤', rol: 'Gólem de lodo', iconoClase: '🪨', limite: 2, limiteRapida: 1, vida: 50, movimiento: 2, alcance: 1, dano: 10,
       tipoAtaque: 'fisico', armaduraFisica: 5, armaduraMagica: 3, bloqueo: 15, recuperacion: 3,
       desc: 'Guardián nacido del lodo del lago de Texcoco. Lento y pesadísimo; su lodo atrapa y frena a los enemigos que se le pegan.',
-      habilidad: { nombre: 'Lodo que atrapa', enfriamiento: 3, desc: 'Poder 12 a los enemigos en los 8 cuadros que lo rodean; quedan ralentizados.' } },
+      habilidad: { nombre: 'Lodo que atrapa', enfriamiento: 3, desc: 'Poder 12 a TODOS en los 8 cuadros que lo rodean (aliados también); quedan ralentizados.' } },
     golememboscada: { nombre: 'Guardián Emboscado', clase: 'Gólem de emboscada', arma: 'Cuchillas de obsidiana desde la sombra', icono: '🗡', rol: 'Gólem emboscada', iconoClase: '🪨', limite: 1, limiteRapida: 1, vida: 34, movimiento: 3, alcance: 1, dano: 12,
       tipoAtaque: 'fisico', armaduraFisica: 4, armaduraMagica: 2, bloqueo: 10, recuperacion: 2,
       desc: 'Guardián de obsidiana que espera en la sombra del tlachco. Aparece junto al enemigo, donde nadie lo esperaba, y golpea fuerte.',
@@ -188,9 +188,11 @@
     cruz: { tipo: 'cruz', nombre: 'Cruz de 5 cuadros', icono: '✚',
       desc: 'El golpe cae en el cuadro elegido y en sus 4 lados (cruz de 5).' },
     alrededor: { tipo: 'alrededor', nombre: 'Alrededor (8 cuadros)', icono: '◎',
-      desc: 'Golpea al objetivo y a los enemigos en los 8 cuadros que rodean a la unidad.' },
+      desc: 'Golpea a TODOS en los 8 cuadros que rodean a la unidad (aliados también).' },
+    lados4: { tipo: 'lados4', nombre: '4 lados alrededor', icono: '✦',
+      desc: 'Golpea a TODOS en los 4 cuadros pegados a sus lados (norte, este, sur y oeste; aliados también). Las diagonales no reciben el golpe.' },
     linea: { tipo: 'linea', nombre: 'En línea recta', icono: '➤',
-      desc: 'Si el objetivo está alineado, el tiro atraviesa la línea y alcanza a los enemigos alineados.' },
+      desc: 'El golpe viaja en línea recta en la dirección elegida y alcanza a TODOS los alineados dentro de su alcance (aliados también).' },
     areaCura: { tipo: 'areaCura', nombre: 'Canto que recorre la arena', icono: '✚',
       desc: 'El canto de flores llega a todos los aliados heridos de su casa, estén donde estén en la arena (incluida ella).' }
   };
@@ -199,9 +201,9 @@
   // el especial.
   var PATRON_POR_CLASE = {
     caballero: ['uno', 0], arquero: ['uno', 0], mago: ['cruz', 10],
-    clerigo: ['areaCura', 0], golem: ['uno', 0], asesino: ['alrededor', 9],
+    clerigo: ['areaCura', 0], golem: ['uno', 0], asesino: ['lados4', 9],
     piromante: ['cruz', 8], encantadora: ['uno', 0], dragon: ['uno', 0],
-    bruja: ['uno', 0], golemhielo: ['uno', 0], jinete: ['uno', 0],
+    bruja: ['linea', 24], golemhielo: ['uno', 0], jinete: ['uno', 0],
     torrebarrera: ['uno', 0], torrerayo: ['uno', 0],
     dragontirano: ['uno', 0], furgon: ['uno', 0], espiritu: ['uno', 0],
     golemlodo: ['uno', 0], golememboscada: ['uno', 0]
@@ -211,7 +213,7 @@
   // aliento y espinas en línea, tiro largo del águila.
   var PATRON_ESPECIAL_POR_CLASE = {
     caballero: 'uno', arquero: 'linea', mago: 'cruz', clerigo: 'areaCura',
-    golem: 'alrededor', asesino: 'alrededor', piromante: 'cruz',
+    golem: 'alrededor', asesino: 'lados4', piromante: 'cruz',
     encantadora: 'uno', dragon: 'linea', bruja: 'linea',
     golemhielo: 'cruz', jinete: 'uno', torrebarrera: 'alrededor',
     torrerayo: 'cruz', dragontirano: 'uno', furgon: 'uno',
@@ -224,38 +226,38 @@
       'Zarpazo del jaguar: Poder 30 cuerpo a cuerpo a un solo objetivo.'],
     arquero: ['Flecha de tiro largo: Poder 18 a distancia (alcance 4) a un solo objetivo.',
       'Tiro largo del sol: flecha en línea recta hasta alcance 5, Poder 24 a un solo objetivo alineado.'],
-    mago: ['Espejo de obsidiana: Poder 20 (alcance 2) al objetivo y Poder 10 a los enemigos en los 4 lados de la cruz de 5.',
-      'Espejo humeante: Poder 22 al objetivo (alcance 2) y Poder 10 a los enemigos en los 4 lados de la cruz de 5.'],
+    mago: ['Espejo de obsidiana: Poder 20 (alcance 2) al objetivo y Poder 10 a TODOS en los 4 lados de la cruz de 5 (aliados también).',
+      'Espejo humeante: Poder 22 al objetivo (alcance 2) y Poder 10 a TODOS en los 4 lados de la cruz de 5 (aliados también).'],
     clerigo: ['Canto de flores sin daño directo: cura 6 de vida a todos los aliados heridos de su casa, estén donde estén en la arena (incluida ella).',
       'Misa de flores: cura 10 de vida a todos los aliados heridos de su casa, estén donde estén en la arena (incluida ella).'],
     golem: ['Puños de piedra: Poder 18 cuerpo a cuerpo (alcance 1) a un solo objetivo. Aliados pegados a él: +15 de Armadura.',
-      'Temblor de la tierra: Poder 12 a TODOS los enemigos en los 8 cuadros que lo rodean.'],
-    asesino: ['Cuchillos gemelos: Poder 18 cuerpo a cuerpo al objetivo y Poder 9 a los demás enemigos en los 8 cuadros que la rodean (ataque múltiple alrededor).',
-      'Ataque múltiple de obsidiana: Poder 14 a TODOS los enemigos en los 8 cuadros que la rodean. Con menos de 4 de vida y siendo tu única Itzpapálotl, puede explotar: 99 sin armadura en cruz de 5 y ella cae.'],
-    piromante: ['Fuego turquesa en cruz de 5 cuadros: Poder 15 (alcance 3) al cuadro elegido y Poder 8 a los enemigos en sus 4 lados. Contra unidades ligeras casi todo su Poder pasa.',
-      'Brasero turquesa en cruz de 5 cuadros: Poder 15 (alcance 3) al objetivo y a los enemigos en sus 4 lados.'],
+      'Temblor de la tierra: Poder 12 a TODOS en los 8 cuadros que lo rodean (aliados también).'],
+    asesino: ['Cuchillos gemelos: Poder 18 cuerpo a cuerpo al objetivo y Poder 9 a TODOS los demás en los 4 cuadros pegados a sus lados (aliados también; las diagonales no).',
+      'Ataque múltiple de obsidiana: Poder 14 a TODOS en los 4 cuadros pegados a sus lados (aliados también; las diagonales no). Con menos de 4 de vida gana la habilidad de explotar: 99 sin armadura a TODOS los de su alrededor (los 8 cuadros que la rodean, aliados también) y ella cae.'],
+    piromante: ['Fuego turquesa en cruz de 5 cuadros: Poder 15 (alcance 3) al cuadro elegido y Poder 8 a TODOS en sus 4 lados (aliados también). Contra unidades ligeras casi todo su Poder pasa.',
+      'Brasero turquesa en cruz de 5 cuadros: Poder 15 (alcance 3) al objetivo y a TODOS en sus 4 lados (aliados también).'],
     encantadora: ['Canto que potencia, sin daño directo: un aliado a alcance 3 gana +6 Poder y +10 Armadura.',
       'Canto que recupera el turno: un aliado a alcance 3 recupera su turno (sin recuperación ni parálisis, su habilidad 1 turno antes) y gana +4 Poder y +10 Armadura.'],
     dragon: ['Aliento corto: Poder 24 (alcance 2) a un solo objetivo. Vuela sobre unidades y obstáculos.',
-      'Aliento de viento en línea recta: Poder 28 a TODOS los enemigos alineados hasta 3 casillas.'],
-    bruja: ['Espina negra: Poder 24 (alcance 3) a un solo objetivo.',
-      'Espinas negras del Mictlán en línea recta: Poder 14 y veneno (5 por turno, 2 turnos) a TODOS los enemigos alineados hasta 3 casillas.'],
+      'Aliento de viento en línea recta: Poder 28 a TODOS los alineados hasta 3 casillas (aliados también).'],
+    bruja: ['Espinas negras en línea recta: Poder 24 a TODOS en los 4 cuadros en línea en la dirección elegida (aliados también) y los envenena (5 por turno, 2 turnos). Solo pega alineada: en diagonal no alcanza.',
+      'Espinas negras del Mictlán en línea recta: Poder 14 y veneno (5 por turno, 2 turnos) a TODOS los alineados hasta 4 casillas (aliados también).'],
     golemhielo: ['Congela sin daño directo: un enemigo a alcance 2 queda congelado, pierde su próximo turno y se mueve menos.',
-      'Tormenta de Tláloc en cruz de 5 cuadros: congela a alcance 2 al objetivo y a los enemigos en sus 4 lados; pierden su próximo turno. Sin daño directo.'],
+      'Tormenta de Tláloc en cruz de 5 cuadros: congela a alcance 2 a TODOS en la cruz (aliados también); pierden su próximo turno. Sin daño directo.'],
     jinete: ['Macuahuitl sobre su xolo: Poder 19 cuerpo a cuerpo (alcance 1) a un solo objetivo.',
       'Carga del xolo: se lanza junto a un enemigo a distancia 2 a 4 y le golpea con Poder 25 a ese solo objetivo.'],
     torrebarrera: ['Bloquea sin daño directo: refuerza a los aliados pegados con +20 de Armadura extra. No se mueve; bloquea avance y visión y los aliados pegados ya ganan +20 de Armadura.',
-      'Muro de jade alrededor: aliados pegados +30 de Armadura y enemigos en los 8 cuadros que la rodean quedan ralentizados. Sin daño directo.'],
-    torrerayo: ['Rayo de Ehécatl: Poder 30 a distancia (alcance 4) a un solo objetivo. No se mueve.',
-      'Descarga del cielo en cruz de 5 cuadros: Poder 30 (alcance 4) al objetivo y Poder 15 a los enemigos en sus 4 lados.'],
+      'Muro de jade alrededor: aliados en los 8 cuadros que la rodean +30 de Armadura y enemigos en esos cuadros quedan ralentizados. Sin daño directo.'],
+    torrerayo: ['Rayo de Ehécatl: Poder 30 de daño verdadero a distancia (alcance 4) a un solo objetivo. No se puede bloquear: entra completo, la armadura no lo reduce. No se mueve.',
+      'Descarga del cielo en cruz de 5 cuadros: Poder 30 de daño verdadero (alcance 4) al objetivo y Poder 15 verdadero a TODOS en sus 4 lados (aliados también). No se puede bloquear.'],
     dragontirano: ['Fauces primordiales: Poder 28 cuerpo a cuerpo (alcance 1) a un solo objetivo.',
       'Mordida primordial: Poder 34 cuerpo a cuerpo a un solo objetivo y veneno (5 por turno, 2 turnos).'],
     furgon: ['Embestida de carga: Poder 16 cuerpo a cuerpo (alcance 1) a un solo objetivo.',
       'Carga pesada: se lanza junto a un enemigo a distancia 2 a 4 y le golpea con Poder 22 a ese solo objetivo.'],
     espiritu: ['Humo venenoso: Poder 12 (alcance 2) a un solo objetivo y lo envenena (5 por turno, 2 turnos).',
-      'Nube venenosa en cruz de 5 cuadros: Poder 8 (alcance 3) y veneno al objetivo y a los enemigos en sus 4 lados.'],
+      'Nube venenosa en cruz de 5 cuadros: Poder 8 (alcance 3) y veneno a TODOS en la cruz de 5 (aliados también).'],
     golemlodo: ['Puños de lodo: Poder 20 cuerpo a cuerpo (alcance 1) a un solo objetivo.',
-      'Lodo que atrapa alrededor: Poder 12 a TODOS los enemigos en los 8 cuadros que lo rodean y quedan ralentizados (se mueven 2 menos).'],
+      'Lodo que atrapa alrededor: Poder 12 a TODOS en los 8 cuadros que lo rodean (aliados también) y quedan ralentizados (se mueven 2 menos).'],
     golememboscada: ['Cuchillas de obsidiana: Poder 20 cuerpo a cuerpo (alcance 1) a un solo objetivo.',
       'Emboscada de obsidiana: aparece junto a un enemigo a distancia 2 a 5 y le golpea con Poder 27 a ese solo objetivo.']
   };
@@ -273,7 +275,7 @@
     return { tipo: base.tipo, nombre: base.nombre, icono: base.icono,
       desc: base.desc, danoExtra: cl ? (cl.danoArea || 0) : 0 };
   }
-  var ALCANCE_ESPECIAL = { arquero: 5, dragon: 3, bruja: 3, espiritu: 3,
+  var ALCANCE_ESPECIAL = { arquero: 5, dragon: 3, bruja: 4, espiritu: 3,
     jinete: 4, furgon: 4, golememboscada: 5 };
   function alcanceEspecial(tipo) {
     return ALCANCE_ESPECIAL[tipo] || (CLASSES[tipo] ? CLASSES[tipo].alcance : 0);
@@ -297,8 +299,11 @@
       poderHabilidad: cl.poderHabilidad,
       enfriamientoAtaque: cl.enfriamientoAtaque,
       sinDanoDirecto: !!cl.sinDanoDirecto, formula: FORMULA_DANO,
-      danoVsCaballero: danoFormula(cl.poder, 0, CLASSES.caballero.armadura, 0),
-      danoVsGolem: danoFormula(cl.poder, 0, CLASSES.golem.armadura, 0) };
+      danoVerdadero: !!cl.danoVerdadero,
+      danoVsCaballero: cl.danoVerdadero ? cl.poder
+        : danoFormula(cl.poder, 0, CLASSES.caballero.armadura, 0),
+      danoVsGolem: cl.danoVerdadero ? cl.poder
+        : danoFormula(cl.poder, 0, CLASSES.golem.armadura, 0) };
   }
 
   // Límites por campeón según su poder: cada casa convoca
@@ -700,7 +705,7 @@
       units: units, turn: 0, turnNumber: 1, tamano: tamano,
       limiteTurnos: opciones.limiteTurnos || 80,
       movedUnitId: null, attackedUnitId: null, defensaPendienteId: null, undo: null, winner: null, repeticiones: {},
-      pasesSeguidos: 0, primerEquipoPase: null,
+      pasesSeguidos: 0, primerEquipoPase: null, oportunidadUsada: {},
       rng: (semilla || Math.floor(Math.random() * 2147483646) + 1) >>> 0,
       log: []
     };
@@ -746,6 +751,24 @@
       ' ' + nombreEquipo(u.team);
   }
   function listaParaActuar(u) { return u.vivo && u.recuperacion <= 0 && u.paralizado <= 0; }
+  // 8.14 (Luis): indicador de enfriamiento de habilidad y de
+  // personaje en espera de turno. Una sola fuente para la app:
+  // esperaTurnos = turnos de su casa que le faltan para volver a
+  // actuar (recuperacion; si esta paralizado, tambien espera),
+  // habilidadEnfriamiento = turnos que faltan para repetir su
+  // habilidad especial (0 = lista).
+  function indicadoresTurno(u) {
+    if (!u || !u.vivo) return { vivo: false, listo: false,
+      enEspera: false, esperaTurnos: 0, paralizado: 0,
+      habilidadEnfriamiento: 0, habilidadLista: false };
+    var espera = Math.max(0, u.recuperacion || 0);
+    var paralizado = Math.max(0, u.paralizado || 0);
+    var enf = Math.max(0, u.enfriamiento || 0);
+    return { vivo: true, listo: listaParaActuar(u),
+      enEspera: espera > 0 || paralizado > 0,
+      esperaTurnos: espera, paralizado: paralizado,
+      habilidadEnfriamiento: enf, habilidadLista: enf <= 0 };
+  }
   // 8.1 (Luis): las torres/altares no se mueven; no tienen fase de
   // movimiento. Al atacar o usar su habilidad van directo a defensa.
   function esInmovil(u) {
@@ -815,23 +838,38 @@
       barrera: barrera, propio: propio,
       total: frente + piedra + barrera + propio };
   }
+  // 8.12 (Luis): hay daño verdadero que no se puede bloquear,
+  // como el rayo del Altar del Relámpago: entra completo
+  // (Poder + Bonos), sin que la Armadura, el frente, el Guardián
+  // de Piedra ni el Altar de Barrera lo reduzcan. Aplica a su
+  // ataque base, su especial en cruz, su salpicadura a casilla
+  // vacía y su ataque de oportunidad.
+  function esDanoVerdadero(atacante) {
+    return !!(atacante && CLASSES[atacante.tipo] &&
+      CLASSES[atacante.tipo].danoVerdadero);
+  }
   function calculoDano(state, atacante, objetivo, poderBase, bonosExtra) {
     var bonos = bonosPoder(state, atacante) + (bonosExtra || 0);
     var ba = bonosArmadura(state, atacante, objetivo);
     var armadura = CLASSES[objetivo.tipo].armadura;
+    var verdadero = esDanoVerdadero(atacante);
     return { poder: poderBase, bonos: bonos, armadura: armadura,
-      bonosArmadura: ba.total,
-      armaduraTotal: Math.max(0, Math.min(85, armadura + ba.total)),
-      posicion: ba.posicion, piedra: ba.piedra > 0,
-      barrera: ba.barrera > 0,
-      dano: danoFormula(poderBase, bonos, armadura, ba.total) };
+      bonosArmadura: verdadero ? 0 : ba.total,
+      armaduraTotal: verdadero ? 0
+        : Math.max(0, Math.min(85, armadura + ba.total)),
+      posicion: ba.posicion, piedra: !verdadero && ba.piedra > 0,
+      barrera: !verdadero && ba.barrera > 0, danoVerdadero: verdadero,
+      dano: verdadero ? Math.max(0, (poderBase || 0) + bonos)
+        : danoFormula(poderBase, bonos, armadura, ba.total) };
   }
   function danarFormula(state, atacante, objetivo, poderBase, nota, bonosExtra) {
     var calc = calculoDano(state, atacante, objetivo, poderBase, bonosExtra);
     danar(state, atacante, objetivo, calc.dano,
       (nota ? nota + '; ' : '') + 'Poder ' + calc.poder +
-      (calc.bonos ? '+' + calc.bonos : '') + ' contra Armadura ' +
-      calc.armaduraTotal + '%');
+      (calc.bonos ? '+' + calc.bonos : '') +
+      (calc.danoVerdadero
+        ? ' de daño verdadero, no se puede bloquear'
+        : ' contra Armadura ' + calc.armaduraTotal + '%'));
     return calc.dano;
   }
   function potenciar(state, fuente, objetivo, bonoPoder, bonoArmadura, turnos) {
@@ -885,6 +923,7 @@
       barrera: calc.barrera, piedra: calc.piedra,
       enTorre: enTorre(state, atacante),
       bonoTorre: enTorre(state, atacante) ? 4 : 0,
+      danoVerdadero: esDanoVerdadero(atacante),
       patron: patronArea(atacante.tipo),
       danoArea: patronArea(atacante.tipo).danoExtra,
       victimasArea: victimasPatron(state, atacante, objetivo.x, objetivo.y,
@@ -924,6 +963,9 @@
   }
 
   function alcanceEfectivo(state, u) {
+    // 8.16 (Luis): la asesina solo ataca los cuadros laterales
+    // pegados a sus lados; ni el altar le abre las diagonales.
+    if (u.tipo === 'asesino') return 1;
     return CLASSES[u.tipo].alcance + (enTorre(state, u) ? 1 : 0);
   }
   function objetivos(state, u) {
@@ -946,6 +988,23 @@
       // sobre enemigos, y congela sin dañar.
       if (cl.sinDanoDirecto && u.tipo !== 'golemhielo') return false;
       if (distancia(u, o) > alcance) return false;
+      // 8.16 (Luis): la asesina no da a todo su alrededor: solo
+      // a los cuadros laterales (norte/este/sur/oeste). Una
+      // diagonal nunca es objetivo de su ataque normal.
+      if (u.tipo === 'asesino') return distancia(u, o) === 1;
+      // 8.13 (Luis): la maga (Mictecacihuatl) hace dano en los 4
+      // cuadros en linea: solo alcanza alineada en fila o columna;
+      // un obstaculo corta las espinas, las unidades no.
+      if (u.tipo === 'bruja') {
+        if (o.x !== u.x && o.y !== u.y) return false;
+        var pasoX = Math.sign(o.x - u.x), pasoY = Math.sign(o.y - u.y);
+        for (var paso = 1; paso < distancia(u, o); paso++) {
+          if (obstaculoEn(state, u.x + pasoX * paso, u.y + pasoY * paso)) {
+            return false;
+          }
+        }
+        return true;
+      }
       if (distancia(u, o) > 1 && !lineaVision(state, u, o)) return false;
       return true;
     });
@@ -958,6 +1017,27 @@
     // actúa sobre aliados (cura/potencia/bloqueo) o congela.
     if (CLASSES[u.tipo].sinDanoDirecto) return [];
     var alcance = alcanceEfectivo(state, u), res = [];
+    // 8.16 (Luis): casillas rojas de la asesina = solo sus 4
+    // cuadros laterales, sin diagonales.
+    if (u.tipo === 'asesino') {
+      DIRS.forEach(function (dir) {
+        var cx = u.x + dir.x, cy = u.y + dir.y;
+        if (esJugable(state, cx, cy)) res.push({ x: cx, y: cy });
+      });
+      return res;
+    }
+    // 8.13: las casillas rojas de la maga son solo sus 4 lineas
+    // rectas (norte/este/sur/oeste), 4 cuadros cada una.
+    if (u.tipo === 'bruja') {
+      DIRS.forEach(function (dir) {
+        for (var paso = 1; paso <= alcance; paso++) {
+          var cx = u.x + dir.x * paso, cy = u.y + dir.y * paso;
+          if (!esJugable(state, cx, cy)) break;
+          res.push({ x: cx, y: cy });
+        }
+      });
+      return res;
+    }
     for (var y = 0; y < BOARD; y++) for (var x = 0; x < BOARD; x++) {
       var d = Math.abs(x - u.x) + Math.abs(y - u.y);
       if (d < 1 || d > alcance || !esJugable(state, x, y)) continue;
@@ -979,7 +1059,8 @@
   }
   // v6.4: cuadros del patrón de área si la unidad ataca la casilla
   // (x,y). Cruz: centro + 4 lados. Alrededor: los 8 cuadros que
-  // rodean a la unidad. Línea: la recta del atacante al objetivo
+  // rodean a la unidad. Lados4: solo los 4 pegados a sus lados.
+  // Línea: la recta del atacante al objetivo
   // hasta su alcance (si no está alineado, solo el objetivo).
   // Cura global: las casillas de todos los aliados heridos. Uno: solo (x,y).
   function casillasPatron(state, u, x, y, patronTipo) {
@@ -999,6 +1080,12 @@
       for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
         if (dx || dy) agregar(u.x + dx, u.y + dy, false);
       }
+    } else if (patron.tipo === 'lados4') {
+      // 8.13 (Luis): la asesina ataca las 4 de alrededor, los
+      // cuadros pegados a sus lados; las diagonales quedan fuera.
+      DIRS.forEach(function (d) {
+        agregar(u.x + d.x, u.y + d.y, u.x + d.x === x && u.y + d.y === y);
+      });
     } else if (patron.tipo === 'linea' && (x === u.x || y === u.y) &&
         !(x === u.x && y === u.y)) {
       var dxl = Math.sign(x - u.x), dyl = Math.sign(y - u.y);
@@ -1024,14 +1111,17 @@
   function casillasPatronEspecial(state, u, x, y) {
     return casillasPatron(state, u, x, y, patronEspecial(u.tipo).tipo);
   }
-  // Enemigos dentro del patrón (sin contar el objetivo principal).
+  // 8.12 (Luis): los ataques de área afectan a TODOS dentro del
+  // área, aliados incluidos (y al propio atacante si queda dentro
+  // del patrón), sin contar el objetivo principal, que ya recibe
+  // el golpe completo. Nada de fuego amigo selectivo.
   function victimasPatron(state, u, x, y, excluirId) {
     var cuadros = {};
     casillasPatron(state, u, x, y).forEach(function (c) {
       cuadros[c.x + ',' + c.y] = 1;
     });
     return state.units.filter(function (o) {
-      return o.vivo && o.team !== u.team && o.id !== excluirId &&
+      return o.vivo && o.id !== excluirId &&
         cuadros[o.x + ',' + o.y];
     });
   }
@@ -1041,7 +1131,7 @@
     if (!objetivo) return poderArea + bonosPoder(state, u);
     return calculoDano(state, u, objetivo, poderArea, 0).dano;
   }
-  // Aplica el daño de área del patrón a los enemigos secundarios.
+  // Aplica el daño de área del patrón a todos los secundarios.
   function aplicarPatronArea(state, u, x, y, excluirId) {
     var patron = patronArea(u.tipo);
     if (!patron.danoExtra) return [];
@@ -1056,12 +1146,13 @@
     });
     return victimas;
   }
-  // Víctimas si el golpe cae en una casilla vacía: las del patrón
-  // (para «uno», los enemigos pegados al punto de impacto).
+  // Víctimas si el golpe cae en una casilla vacía: TODOS los que
+  // estén dentro del área (para «uno», todos los pegados al punto
+  // de impacto, aliados incluidos).
   function victimasCasillaVacia(state, u, x, y) {
     if (patronArea(u.tipo).tipo === 'uno') {
       return state.units.filter(function (o) {
-        return o.vivo && o.team !== u.team &&
+        return o.vivo &&
           Math.abs(o.x - x) + Math.abs(o.y - y) <= 1;
       });
     }
@@ -1091,8 +1182,10 @@
         case 'clerigo': // v6.5: Misa global, sin distancia ni obstáculos
           return o.team === u.team && (o.hp < o.maxHp ||
             (o.id === u.id && aliadosCuraGlobal(state, u).length > 0));
-        case 'dragon': case 'bruja':
+        case 'dragon':
           return o.team !== u.team && (o.x === u.x || o.y === u.y) && d >= 1 && d <= 3;
+        case 'bruja': // 8.13: su linea llega a 4 cuadros
+          return o.team !== u.team && (o.x === u.x || o.y === u.y) && d >= 1 && d <= 4;
         case 'golemhielo': return o.team !== u.team && d <= 2;
         case 'jinete': case 'furgon': case 'golememboscada':
           if (o.team === u.team || d < 2 || d > (u.tipo === 'golememboscada' ? 5 : 4)) return false;
@@ -1110,8 +1203,11 @@
     if (u.tipo === 'torrebarrera') return true; // siempre puede bloquear
     if (['golem', 'asesino', 'golemlodo'].indexOf(u.tipo) >= 0) {
       return state.units.some(function (o) {
-        return o.vivo && o.team !== u.team &&
-          Math.abs(o.x - u.x) <= 1 && Math.abs(o.y - u.y) <= 1;
+        if (!o.vivo || o.team === u.team) return false;
+        // 8.13: la asesina solo cuenta enemigos en sus 4 lados.
+        return u.tipo === 'asesino'
+          ? Math.abs(o.x - u.x) + Math.abs(o.y - u.y) === 1
+          : Math.abs(o.x - u.x) <= 1 && Math.abs(o.y - u.y) <= 1;
       });
     }
     return objetivosHabilidad(state, u).length > 0;
@@ -1153,29 +1249,32 @@
       state.log.push('🏆 ¡Victoria del equipo ' + nombreEquipo(state.winner) + '!');
     }
   }
-  // 8.5 (Luis): Itzpapálotl, con menos de 4 de vida, puede
-  // explotar. Solo si es la única asesina viva de su equipo.
-  // La explosión hace 99 de daño directo (sin armadura ni bloqueo)
-  // en cruz de 5: ella y las 4 casillas pegadas a sus lados.
-  // Alcanza a enemigos y aliados en esas casillas; ella cae.
+  // 8.5/8.16 (Luis): Itzpapálotl, con menos de 4 de vida, gana
+  // la habilidad de explotar (sin importar si hay otra asesina).
+  // Ojo con la diferencia que marcó Luis: su ataque normal y su
+  // habilidad solo dan a los cuadros LATERALES, pero la
+  // explosión sí alcanza a TODOS los de su alrededor: los 8
+  // cuadros que la rodean, diagonales incluidas. Hace 99 de daño
+  // directo (sin armadura ni bloqueo) a enemigos y aliados en
+  // esos cuadros; ella cae.
   var VIDA_PARA_EXPLOTAR = 4; // estrictamente menos de 4
   var DANO_EXPLOSION = 99;
   function puedeExplotar(state, u) {
     return !!(u && u.vivo && u.tipo === 'asesino' &&
-      u.hp > 0 && u.hp < VIDA_PARA_EXPLOTAR &&
-      state.units.filter(function (o) {
-        return o.vivo && o.team === u.team && o.tipo === 'asesino';
-      }).length === 1);
+      u.hp > 0 && u.hp < VIDA_PARA_EXPLOTAR);
   }
   function casillasExplosion(state, u) {
-    return [{ x: u.x, y: u.y }].concat(DIRS.map(function (dir) {
-      return { x: u.x + dir.x, y: u.y + dir.y };
-    })).filter(function (c) { return esJugable(state, c.x, c.y); });
+    var res = [];
+    for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+      var c = { x: u.x + dx, y: u.y + dy };
+      if (esJugable(state, c.x, c.y)) res.push(c);
+    }
+    return res;
   }
   function victimasExplosion(state, u) {
     return state.units.filter(function (o) {
       return o.vivo && o.id !== u.id &&
-        Math.abs(o.x - u.x) + Math.abs(o.y - u.y) <= 1;
+        Math.abs(o.x - u.x) <= 1 && Math.abs(o.y - u.y) <= 1;
     });
   }
   function direccionHacia(u, o) {
@@ -1310,6 +1409,13 @@
     state.attackedUnitId = null;
     state.defensaPendienteId = null;
     state.undo = null;
+    // 8.12: el ataque de oportunidad se renueva al empezar el
+    // turno de su casa (una reacción por ronda enemiga).
+    if (state.oportunidadUsada) {
+      state.units.forEach(function (u) {
+        if (u.team === state.turn) delete state.oportunidadUsada[u.id];
+      });
+    }
     state.units.forEach(function (u) {
       if (u.team === state.turn) {
         // 8.6: el primer turno de su casa tras atacar/usar la
@@ -1361,12 +1467,78 @@
     }
   }
 
+  // 8.12 (Luis): oportunidad de ataque y defensa. Si una pieza
+  // ENTRA en el área de ataque de un enemigo (algún cuadro de su
+  // camino queda al alcance y a la vista de ese enemigo, y su
+  // cuadro de salida estaba fuera), ese enemigo le hace un ataque
+  // de oportunidad con su Poder base, una vez por ronda. La pieza
+  // que entra se defiende con su Armadura y su frente (de frente
+  // protege más, por la espalda menos); si sobrevive, conserva su
+  // ataque y su fase de defensa normales. Soporte sin daño
+  // directo no hace oportunidad; paralizado tampoco.
+  function enAreaAtaque(state, enemigo, x, y) {
+    if (!enemigo.vivo || enemigo.paralizado > 0 ||
+        CLASSES[enemigo.tipo].sinDanoDirecto) return false;
+    return casillasAtaque(state, enemigo).some(function (c) {
+      return c.x === x && c.y === y;
+    });
+  }
+  function enemigosConOportunidad(state, u, desde, camino) {
+    return state.units.filter(function (e) {
+      return e.vivo && e.team !== u.team &&
+        !(state.oportunidadUsada || {})[e.id] &&
+        !enAreaAtaque(state, e, desde.x, desde.y) &&
+        camino.some(function (c) {
+          return enAreaAtaque(state, e, c.x, c.y);
+        });
+    }).sort(function (a, b) {
+      return distancia(a, u) - distancia(b, u) ||
+        (a.id < b.id ? -1 : 1);
+    });
+  }
+  // Para pintar en la app las casillas de desplazamiento que
+  // dispararían oportunidad (⚡), sin aplicar nada.
+  function peligroOportunidad(state, u, x, y, camino) {
+    var cuadros = (camino && camino.length) ? camino : [{ x: x, y: y }];
+    return state.units.some(function (e) {
+      return e.vivo && e.team !== u.team &&
+        !(state.oportunidadUsada || {})[e.id] &&
+        !enAreaAtaque(state, e, u.x, u.y) &&
+        cuadros.some(function (c) {
+          return enAreaAtaque(state, e, c.x, c.y);
+        });
+    });
+  }
+  function aplicarOportunidad(state, u, desde, camino) {
+    var golpes = [];
+    enemigosConOportunidad(state, u, desde, camino).forEach(function (e) {
+      if (!u.vivo) return;
+      state.oportunidadUsada = state.oportunidadUsada || {};
+      state.oportunidadUsada[e.id] = true;
+      var pos = posicionAtaque(e, u);
+      var hpAntes = u.hp;
+      state.log.push('⚡ ' + etiqueta(e) + ' hace ataque de oportunidad a ' +
+        etiqueta(u) + ' por entrar en su área de ataque; ' +
+        etiqueta(u) + ' se defiende ' +
+        (pos === 'frente' ? 'de frente' : 'por la ' + pos) + '.');
+      danarFormula(state, e, u, CLASSES[e.tipo].poder,
+        'ataque de oportunidad; defensa ' + pos);
+      if (e.tipo === 'espiritu' && u.vivo) {
+        u.veneno = 2;
+        state.log.push('☠ ' + etiqueta(u) + ' queda envenenado por el humo.');
+      }
+      golpes.push({ unitId: e.id, dano: hpAntes - u.hp, hp: u.hp });
+    });
+    return golpes;
+  }
+
   function aplicarAccion(state, team, accion) {
     if (state.attackedUnitId === undefined) state.attackedUnitId = null;
     if (state.movedUnitId === undefined) state.movedUnitId = null;
     if (state.defensaPendienteId === undefined) state.defensaPendienteId = null;
     if (state.pasesSeguidos === undefined) state.pasesSeguidos = 0;
     if (state.primerEquipoPase === undefined) state.primerEquipoPase = null;
+    if (state.oportunidadUsada === undefined) state.oportunidadUsada = {};
     if (state.winner !== null) return { ok: false, error: 'La partida ya terminó.' };
     if (!accion || !accion.type) return { ok: false, error: 'Acción inválida.' };
     if (accion.type === 'surrender') {
@@ -1467,12 +1639,12 @@
       }
       if (!puedeExplotar(state, u)) {
         return { ok: false, error: etiqueta(u) +
-          ' solo puede explotar si es tu única Itzpapálotl viva.' };
+          ' no puede explotar ahora.' };
       }
       var victimas = victimasExplosion(state, u);
       state.attackedUnitId = u.id;
       state.undo = null;
-      state.log.push('💥 ' + etiqueta(u) + ' explota en cruz de 5: ' +
+      state.log.push('💥 ' + etiqueta(u) + ' explota a su alrededor (8 cuadros): ' +
         DANO_EXPLOSION + ' de daño directo sin armadura.');
       victimas.forEach(function (o) {
         danar(state, u, o, DANO_EXPLOSION, 'explosión');
@@ -1501,6 +1673,7 @@
       })[0];
       if (!destino) return { ok: false, error: 'Casilla fuera de alcance.' };
       state.undo = { unitId: u.id, x: u.x, y: u.y, facing: u.facing };
+      var desdeMovimiento = { x: u.x, y: u.y };
       var pasos = destino.camino;
       if (pasos.length >= 2) {
         var penultimo = pasos[pasos.length - 2];
@@ -1512,14 +1685,32 @@
       capturarTorre(state, u);
       state.movedUnitId = u.id;
       state.log.push(etiqueta(u) + ' se mueve y mira al ' + NOMBRES_DIR[u.facing] + '.');
+      // 8.12: entrar en el área de ataque enemiga da oportunidad
+      // de ataque al enemigo y defensa (frente/armadura) a quien
+      // entra. Si cae, su activación termina y pasa el turno.
+      var oportunidad = aplicarOportunidad(state, u, desdeMovimiento, pasos);
+      if (!u.vivo) {
+        state.undo = null;
+        revisarVictoria(state);
+        if (state.winner === null) {
+          registrarFinTurno(state, team, false);
+          pasarTurno(state, false);
+        } else {
+          state.movedUnitId = null;
+          state.attackedUnitId = null;
+          state.defensaPendienteId = null;
+        }
+        return { ok: true, camino: pasos, oportunidad: oportunidad,
+          murioOportunidad: true, unitId: u.id };
+      }
       // Atacó primero y ahora se movió: activación completa, sigue
       // la fase de defensa obligatoria antes de pasar el turno.
       if (state.attackedUnitId === u.id) {
         var resultadoMover = entrarFaseDefensa(state, u, u.facing);
-        return { ok: true, camino: pasos,
+        return { ok: true, camino: pasos, oportunidad: oportunidad,
           defensaPendiente: !!resultadoMover.defensaPendiente, unitId: u.id };
       }
-      return { ok: true, camino: pasos };
+      return { ok: true, camino: pasos, oportunidad: oportunidad };
     }
 
     if (accion.type === 'attack') {
@@ -1544,7 +1735,7 @@
         state.log.push('⚔ ' + etiqueta(u) + ' ataca la casilla (' +
           (accion.x + 1) + ',' + (accion.y + 1) + '): el golpe cae ahí' +
           (victimas.length ? ' y alcanza a ' + victimas.length +
-            ' enemigo(s) cercano(s).' : ', sin enemigos cerca.'));
+            ' dentro del área (aliados también).' : ', sin nadie en el área.'));
         victimas.forEach(function (v) {
           if (patronVacia.tipo === 'uno') {
             danarFormula(state, u, v, Math.ceil(clase.poder / 2),
@@ -1604,9 +1795,10 @@
         danarFormula(state, u, o, clase.poder,
           prev.posicion === 'frente' ? 'de frente' : 'por la ' + prev.posicion);
         aplicarPatronArea(state, u, o.x, o.y, o.id);
-        if (u.tipo === 'espiritu' && o.vivo) {
+        if ((u.tipo === 'espiritu' || u.tipo === 'bruja') && o.vivo) {
           o.veneno = 2;
-          state.log.push('☠ ' + etiqueta(o) + ' queda envenenado por el humo.');
+          state.log.push('☠ ' + etiqueta(o) + ' queda envenenado' +
+            (u.tipo === 'bruja' ? ' por las espinas negras.' : ' por el humo.'));
         }
       }
       // Orden libre: si ya se movió, atacar completa la activación y
@@ -1639,18 +1831,31 @@
       }
       var facingHab = accion.facing;
       if (['golem', 'asesino', 'torrebarrera', 'golemlodo'].indexOf(u.tipo) >= 0) {
+        // 8.12: alrededor = los 8 cuadros completos; afecta a
+        // todos dentro del área, aliados incluidos. 8.13 (Luis):
+        // la asesina ataca solo las 4 de alrededor (sus lados,
+        // sin diagonales); golems y Altar de Barrera conservan
+        // sus 8. Para disparar sigue haciendo falta un enemigo
+        // dentro del patrón (salvo el muro de jade).
         var pegados = state.units.filter(function (o2) {
-          return o2.vivo && o2.team !== u.team &&
-            Math.abs(o2.x - u.x) <= 1 && Math.abs(o2.y - u.y) <= 1;
+          if (!o2.vivo || o2.id === u.id) return false;
+          return u.tipo === 'asesino'
+            ? Math.abs(o2.x - u.x) + Math.abs(o2.y - u.y) === 1
+            : Math.abs(o2.x - u.x) <= 1 && Math.abs(o2.y - u.y) <= 1;
         });
-        if (!pegados.length && u.tipo !== 'torrebarrera') {
+        var enemigosPegados = pegados.filter(function (o2) {
+          return o2.team !== u.team;
+        });
+        if (!enemigosPegados.length && u.tipo !== 'torrebarrera') {
           return { ok: false, error: 'No hay enemigos pegados.' };
         }
         state.log.push(CLASSES[u.tipo].icono + ' ' + etiqueta(u) + ' usa ' + hab.nombre + '.');
         if (u.tipo === 'torrebarrera') {
           state.units.filter(function (a) {
-            return a.vivo && a.team === u.team && distancia(u, a) <= 1;
+            return a.vivo && a.team === u.team &&
+              Math.abs(a.x - u.x) <= 1 && Math.abs(a.y - u.y) <= 1;
           }).forEach(function (a) { potenciar(state, u, a, 0, 30, 2); });
+          pegados = enemigosPegados;
           pegados.forEach(function (o2) {
             o2.ralentizado = true;
             state.log.push('🐌 ' + etiqueta(o2) +
@@ -1685,11 +1890,11 @@
           var cx = t.x, cy = t.y;
           danarFormula(state, u, t, CLASSES[u.tipo].poderHabilidad, hab.nombre);
           state.units.filter(function (o2) {
-            return o2.vivo && o2.team !== u.team && o2.id !== t.id &&
+            return o2.vivo && o2.id !== t.id &&
               Math.abs(o2.x - cx) + Math.abs(o2.y - cy) <= 1;
           }).forEach(function (o2) {
             danarFormula(state, u, o2, PODER_AREA_HABILIDAD[u.tipo],
-              'cruz de 5');
+              'cruz de 5, todos dentro del área');
           });
         } else if (u.tipo === 'encantadora') {
           t.recuperacion = 0;
@@ -1701,10 +1906,10 @@
         } else if (u.tipo === 'espiritu') {
           var ex = t.x, ey = t.y;
           state.units.filter(function (o2) {
-            return o2.vivo && o2.team !== u.team &&
+            return o2.vivo &&
               Math.abs(o2.x - ex) + Math.abs(o2.y - ey) <= 1;
           }).forEach(function (o2) {
-            danarFormula(state, u, o2, CLASSES.espiritu.poderHabilidad, 'nube venenosa');
+            danarFormula(state, u, o2, CLASSES.espiritu.poderHabilidad, 'nube venenosa, todos dentro del área');
             if (o2.vivo) {
               o2.veneno = 2;
               state.log.push('☠ ' + etiqueta(o2) + ' queda envenenado por la nube.');
@@ -1712,10 +1917,11 @@
           });
         } else if (u.tipo === 'dragon' || u.tipo === 'bruja') {
           var dx = Math.sign(t.x - u.x), dy = Math.sign(t.y - u.y);
-          for (var paso = 1; paso <= 3; paso++) {
+          var alcanceLinea = alcanceEspecial(u.tipo); // bruja 4, dragon 3
+          for (var paso = 1; paso <= alcanceLinea; paso++) {
             if (obstaculoEn(state, u.x + dx * paso, u.y + dy * paso)) break;
             var victima = enCasilla(state, u.x + dx * paso, u.y + dy * paso);
-            if (victima && victima.team !== u.team) {
+            if (victima) { // 8.12: la línea afecta a todos en ella
               if (u.tipo === 'dragon') {
                 danarFormula(state, u, victima,
                   CLASSES.dragon.poderHabilidad, 'línea recta');
@@ -1733,7 +1939,7 @@
           // Tormenta en cruz de 5: congela sin daño directo.
           var hx = t.x, hy = t.y;
           state.units.filter(function (o2) {
-            return o2.vivo && o2.team !== u.team &&
+            return o2.vivo &&
               Math.abs(o2.x - hx) + Math.abs(o2.y - hy) <= 1;
           }).forEach(function (o2) { congelar(state, u, o2); });
         } else if (u.tipo === 'jinete' || u.tipo === 'furgon' || u.tipo === 'golememboscada') {
@@ -1937,15 +2143,24 @@
               u.tipo !== 'torrebarrera')) return;
           if (!esCuraGlobal &&
               distancia(u, o) > clase.alcance + (enTorre(state, u) ? 1 : 0)) return;
+          // 8.13: la IA tampoco apunta en diagonal con la maga.
+          if (u.tipo === 'bruja' && o.team !== team &&
+              o.x !== u.x && o.y !== u.y) return;
           if (!esCuraGlobal && distancia(u, o) > 1 &&
               !lineaVision(state, u, o)) return;
           var score = null;
           if (o.team !== team) {
             if (clase.sinDanoDirecto && u.tipo !== 'golemhielo') return;
             var prev = vistaPreviaAtaque(state, u, o);
+            // 8.12: el área pega a todos; la IA descuenta el
+            // fuego amigo de su propio patrón.
+            var fuegoAmigo = (prev.victimasArea || []).filter(function (id) {
+              var v = unidad(state, id);
+              return v && v.team === team;
+            }).length;
             score = u.tipo === 'golemhielo'
               ? 26 + (o.maxHp - o.hp) * 0.3
-              : prev.dano * 2 + (o.hp <= prev.dano ? 60 : 0) +
+              : prev.dano * 2 - fuegoAmigo * 30 + (o.hp <= prev.dano ? 60 : 0) +
                 (prev.posicion === 'espalda' ? 18 :
                   (prev.posicion === 'flanco' ? 8 : 0)) +
                 (o.maxHp - o.hp) * 0.4;
@@ -1969,14 +2184,23 @@
         if (u.enfriamiento <= 0 && (dificultad !== 'normal' || Math.random() >= 0.3)) {
           var candidatos = [];
           if (['golem', 'asesino', 'torrebarrera', 'golemlodo'].indexOf(u.tipo) >= 0) {
+            var enPatronIA = function (o) {
+              return u.tipo === 'asesino'
+                ? Math.abs(o.x - u.x) + Math.abs(o.y - u.y) === 1
+                : Math.abs(o.x - u.x) <= 1 && Math.abs(o.y - u.y) <= 1;
+            };
             var n = state.units.filter(function (o) {
-              return o.vivo && o.team !== team &&
-                Math.abs(o.x - u.x) <= 1 && Math.abs(o.y - u.y) <= 1;
+              return o.vivo && o.team !== team && enPatronIA(o);
             }).length;
+            var nAliadosArea = u.tipo === 'torrebarrera' ? 0 :
+              state.units.filter(function (o) {
+                return o.vivo && o.team === team && o.id !== u.id &&
+                  enPatronIA(o);
+              }).length;
             if (n || u.tipo === 'torrebarrera') candidatos.push({
               targetId: null,
               score: u.tipo === 'torrebarrera' ? 18 + n * 6
-                : CLASSES[u.tipo].poderHabilidad * n + 16 });
+                : CLASSES[u.tipo].poderHabilidad * n - nAliadosArea * 34 + 16 });
           } else {
             objetivosHabilidad(state, u).forEach(function (o) {
               var danoHab = CLASSES[u.tipo].poderHabilidad || 0;
@@ -2022,6 +2246,12 @@
         aplicarAccion(state, team, { type: 'move', unitId: mejor.unitId, x: mejor.move.x, y: mejor.move.y });
       }
       var actor = unidad(state, mejor.unitId);
+      // 8.12: si el ataque de oportunidad la tumbó al entrar en
+      // el área enemiga, su activación ya terminó y el turno ya
+      // pasó: no intenta atacar muerta ni fuera de turno.
+      if (!actor.vivo || state.winner !== null || state.turn !== team) {
+        return { ok: true, oportunidad: true };
+      }
       var resultadoIA = aplicarAccion(state, team, {
         type: mejor.explode ? 'explode' : (mejor.ability ? 'ability' : 'attack'),
         unitId: mejor.unitId, targetId: mejor.targetId,
@@ -2047,7 +2277,8 @@
                  (Math.abs(pos.x - b.x) + Math.abs(pos.y - b.y));
         })[0];
         var posAtq = posicionAtaque({ x: pos.x, y: pos.y }, cercano);
-        var score = (actual - d) * 10 - d +
+        var score = (actual - d) * 10 - d -
+          (peligroOportunidad(state, u, pos.x, pos.y) ? 22 : 0) +
           (d <= CLASSES[u.tipo].alcance && posAtq === 'espalda' ? 12 : 0) +
           (torreEn(state, pos.x, pos.y) &&
             torreEn(state, pos.x, pos.y).team !== team ? 26 : 0);
@@ -2121,7 +2352,7 @@
       tamano: units.filter(function (u) { return u.team === 0; }).length,
       limiteTurnos: puzzle.limite, puzzle: puzzle.id, objetivo: puzzle.objetivo,
       movedUnitId: null, attackedUnitId: null, defensaPendienteId: null, undo: null, winner: null, repeticiones: {},
-      pasesSeguidos: 0, primerEquipoPase: null,
+      pasesSeguidos: 0, primerEquipoPase: null, oportunidadUsada: {},
       rng: (semilla || 1234567) >>> 0,
       log: ['🧩 Reto: ' + puzzle.nombre + '. ' + puzzle.desc]
     };
@@ -2144,7 +2375,8 @@
     formacion: formacion,
     despliegueAleatorio: despliegueAleatorio, crearPartida: crearPartida,
     unidad: unidad, enCasilla: enCasilla, distancia: distancia,
-    listaParaActuar: listaParaActuar, esInmovil: esInmovil,
+    listaParaActuar: listaParaActuar, indicadoresTurno: indicadoresTurno,
+    esInmovil: esInmovil,
     posicionAtaque: posicionAtaque,
     vistaPreviaAtaque: vistaPreviaAtaque, casillasMovimiento: casillasMovimiento,
     objetivos: objetivos, objetivosHabilidad: objetivosHabilidad,
@@ -2153,6 +2385,8 @@
     patronEspecial: patronEspecial, descripcionAtaque: descripcionAtaque,
     casillasPatronEspecial: casillasPatronEspecial,
     casillasPatron: casillasPatron, victimasPatron: victimasPatron,
+    enAreaAtaque: enAreaAtaque, peligroOportunidad: peligroOportunidad,
+    esDanoVerdadero: esDanoVerdadero,
     danoPatron: danoPatron,
     victimasCasillaVacia: victimasCasillaVacia,
     habilidadLista: habilidadLista, aplicarAccion: aplicarAccion,
