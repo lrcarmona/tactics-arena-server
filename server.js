@@ -1,18 +1,25 @@
-// Servidor de Tactics Arena en línea (v6.8): salas públicas en lista,
+// Servidor de Tactics Arena en línea (v8.20): salas públicas en lista,
 // salas privadas por código, matchmaking (Buscar partida) y turnos validados.
 // Node sin dependencias. La colección de piezas especiales vive en el
 // teléfono de cada jugador; el servidor valida equipo (10/6 piezas con
 // límites de repetición por clase), el
 // despliegue de cada jugador en su zona y que cada acción sea legal.
 // La batalla empieza cuando ambos enviaron su despliegue.
+// 8.20 (Luis): las cuentas se sincronizan con el servidor para que
+// TODOS los registrados aparezcan en su panel super (su hermano y su
+// amigo crearon su cuenta en su propio teléfono y no aparecían), y
+// pueda darles diamantes/personajes a distancia. Cuentas y salas
+// viven en memoria: si Render reinicia, cada app vuelve a sincronizar
+// al abrirse y la lista se repuebla.
 'use strict';
 const http = require('http');
 const crypto = require('crypto');
 const G = require('./game.js');
+const COL = require('./coleccion.js');
 
 const PORT = process.env.PORT || 3000;
 const salas = new Map(); // code -> {code, jugadores:[{nombre,token,equipo}], state, version, status}
-const cuentas = new Map(); // usuario -> {nombre, avatar, correo, telefono, rol, sal, hash, oauth}
+const cuentas = new Map(); // usuario -> {nombre, avatar, correo, telefono, rol, sal, hash, oauth, coleccion, coleccionRev}
 const sesiones = new Map(); // hash(token) -> usuario
 const oauthCodigos = []; // {codigoHash, usuario, expira}
 // Super usuario de Luis: su correo (también por Google) queda super con switch.
@@ -57,6 +64,65 @@ function nuevaSesion(u) {
   const t = token();
   sesiones.set(hashToken(t), u);
   return t;
+}
+// 8.20: colección sincronizada de cada cuenta (oro, diamantes, piezas).
+function sanitizarColeccion(entrada) {
+  const base = COL.crearColeccion();
+  if (!entrada || typeof entrada !== 'object') return base;
+  const numericos = ['monedas','gemas','puntos','partidas','victorias',
+    'derrotas','victoriasIA','victoriasDificil','sinPerder','racha',
+    'mejorRacha','torneos','victoriasTemporada','ultimosPuntos'];
+  numericos.forEach((k) => {
+    if (entrada[k] !== undefined) {
+      base[k] = Math.max(0, Math.min(1000000000,
+        Math.round(+entrada[k]) || 0));
+    }
+  });
+  base.gold = !!entrada.gold;
+  ['desbloqueadas','desactivadas','cosmeticos'].forEach((k) => {
+    if (Array.isArray(entrada[k])) {
+      base[k] = Array.from(new Set(entrada[k]
+        .filter((t) => typeof t === 'string' && t.length <= 40))).slice(0, 60);
+    }
+  });
+  ['temporada','marco','ultimaRecompensa'].forEach((k) => {
+    if (typeof entrada[k] === 'string') base[k] = entrada[k].slice(0, 40);
+  });
+  ['eventos','porModo','historialTemporadas','reinicioTemporada']
+    .forEach((k) => {
+      if (entrada[k] && typeof entrada[k] === 'object' &&
+          JSON.stringify(entrada[k]).length <= 20000) base[k] = entrada[k];
+    });
+  COL.asegurarPuntos(base);
+  return base;
+}
+function asegurarColeccionCuenta(c) {
+  if (!c.coleccion) { c.coleccion = COL.crearColeccion(); c.coleccionRev = 0; }
+  if (c.coleccionRev === undefined) c.coleccionRev = 0;
+  return c;
+}
+function vistaCuentaCompleta(u) {
+  const c = asegurarColeccionCuenta(cuentas.get(u));
+  return Object.assign(vistaCuenta(u), {
+    coleccion: c.coleccion, coleccionRev: c.coleccionRev,
+    actualizadoEn: c.actualizadoEn || null, tieneClave: !!c.hash });
+}
+function usuarioPorTokenCuenta(tok) {
+  const u = sesiones.get(hashToken(tok || ''));
+  return u && cuentas.has(u) ? u : null;
+}
+function aplicarColeccionCliente(c, coleccionCliente, baseRev) {
+  asegurarColeccionCuenta(c);
+  if (coleccionCliente && typeof coleccionCliente === 'object') {
+    // Si el servidor va adelante (regalos del super), se fusiona y el
+    // servidor manda en saldos; si el cliente va al día, se acepta.
+    c.coleccion = (+baseRev || 0) < c.coleccionRev
+      ? COL.fusionarColecciones(c.coleccion, sanitizarColeccion(coleccionCliente))
+      : sanitizarColeccion(coleccionCliente);
+    c.coleccionRev++;
+  }
+  c.actualizadoEn = Date.now();
+  return c;
 }
 
 function codigoSala() {
@@ -231,7 +297,8 @@ async function oauthCallback(req, res, proveedor, url) {
       let base = usuario, n = 1;
       while (cuentas.has(usuario)) usuario = base + (++n);
       cuentas.set(usuario, { nombre: String(perfil.nombre).slice(0, 30), avatar: 'caballero',
-        correo: email || null, telefono: null, rol: rolPorIdentidad(email), oauth: {} });
+        correo: email || null, telefono: null, rol: rolPorIdentidad(email), oauth: {},
+        coleccion: COL.crearColeccion(), coleccionRev: 0, actualizadoEn: Date.now() });
       hallada = { usuario, cuenta: cuentas.get(usuario) };
     }
     hallada.cuenta.oauth = hallada.cuenta.oauth || {};
@@ -257,7 +324,8 @@ const server = http.createServer(async (req, res) => {
   if (ruta === '/health') return responder(res, 200, { ok: true, salas: salas.size });
   if (ruta === '/') return responder(res, 200, { ok: true, juego: 'Tactics Arena' });
   if (ruta === '/api/config') return responder(res, 200, {
-    version: '6.8', salasPublicas: true, matchmaking: true,
+    version: '8.20', salasPublicas: true, matchmaking: true,
+    cuentasSincronizadas: true, usuariosServidor: true,
     oauth: { google: oauthConfigurado('google'), facebook: oauthConfigurado('facebook') } });
   const mOauth = ruta.match(/^\/auth\/(google|facebook)(\/callback)?$/);
   if (mOauth) {
@@ -282,7 +350,7 @@ const server = http.createServer(async (req, res) => {
     if (i < 0) return responder(res, 401, { error: 'Código inválido o vencido. Vuelve a intentarlo.' });
     const [c] = oauthCodigos.splice(i, 1);
     if (!cuentas.has(c.usuario)) return responder(res, 401, { error: 'Cuenta no disponible.' });
-    return responder(res, 200, Object.assign(vistaCuenta(c.usuario),
+    return responder(res, 200, Object.assign(vistaCuentaCompleta(c.usuario),
       { token: nuevaSesion(c.usuario) }));
   }
 
@@ -296,20 +364,42 @@ const server = http.createServer(async (req, res) => {
         return responder(res, 400, { error: 'Usuario no válido (mínimo 3, letras/números).' });
       }
       if (clave.length < 6) return responder(res, 400, { error: 'La contraseña debe tener al menos 6 caracteres.' });
-      if (cuentas.has(usuario)) return responder(res, 409, { error: 'Ese usuario ya existe.' });
       const correo = String(body.correo || body.email || '').trim().toLowerCase() || null;
       const telefono = body.telefono ? normalizarTelefono(body.telefono) : null;
-      if (correo && buscarCuentaServidor(correo)) {
-        return responder(res, 409, { error: 'Ese correo ya tiene cuenta. Inicia sesión.' });
+      // 8.20: una cuenta sincronizada sin contraseña (creada local en
+      // su teléfono) se reclama al registrarse con contraseña: queda
+      // la misma cuenta, con su colección y lo que Luis le haya dado.
+      const previa = cuentas.has(usuario)
+        ? { usuario, cuenta: cuentas.get(usuario) }
+        : (correo ? buscarCuentaServidor(correo) : null) ||
+          (telefono ? buscarCuentaServidor(telefono) : null);
+      if (previa && previa.cuenta.hash) {
+        return responder(res, 409, { error: previa.usuario === usuario
+          ? 'Ese usuario ya existe.' : 'Ese correo ya tiene cuenta. Inicia sesión.' });
       }
       const sal = crypto.randomBytes(12).toString('hex');
+      if (previa) {
+        const c = asegurarColeccionCuenta(previa.cuenta);
+        c.nombre = String(body.nombre || c.nombre || body.usuario).slice(0, 30);
+        if (body.avatar) c.avatar = String(body.avatar).slice(0, 30);
+        if (correo && !c.correo) c.correo = correo;
+        if (telefono && !c.telefono) c.telefono = telefono;
+        if (rolPorIdentidad(c.correo, c.telefono, previa.usuario) === 'super') c.rol = 'super';
+        c.sal = sal; c.hash = hashClave(clave, sal);
+        aplicarColeccionCliente(c, body.coleccion, body.baseRev);
+        return responder(res, 200, Object.assign(
+          vistaCuentaCompleta(previa.usuario),
+          { token: nuevaSesion(previa.usuario), reclamada: true }));
+      }
       cuentas.set(usuario, {
         nombre: String(body.nombre || body.usuario).slice(0, 30),
         avatar: String(body.avatar || 'caballero').slice(0, 30),
         correo, telefono, rol: rolPorIdentidad(correo, telefono, usuario),
-        sal, hash: hashClave(clave, sal)
+        sal, hash: hashClave(clave, sal),
+        coleccion: sanitizarColeccion(body.coleccion),
+        coleccionRev: body.coleccion ? 1 : 0, actualizadoEn: Date.now()
       });
-      return responder(res, 201, Object.assign(vistaCuenta(usuario), { token: nuevaSesion(usuario) }));
+      return responder(res, 201, Object.assign(vistaCuentaCompleta(usuario), { token: nuevaSesion(usuario) }));
     }
     // Login con usuario, correo o teléfono
     const hallada = buscarCuentaServidor(body.usuario || body.correo || body.telefono);
@@ -320,13 +410,121 @@ const server = http.createServer(async (req, res) => {
     if (c.correo === CORREO_SUPER) c.rol = 'super';
     if (body.avatar) c.avatar = String(body.avatar).slice(0, 30);
     if (body.nombre) c.nombre = String(body.nombre).slice(0, 30);
-    return responder(res, 200, Object.assign(vistaCuenta(hallada.usuario),
+    if (body.coleccion) aplicarColeccionCliente(c, body.coleccion, body.baseRev);
+    else c.actualizadoEn = Date.now();
+    return responder(res, 200, Object.assign(vistaCuentaCompleta(hallada.usuario),
       { token: nuevaSesion(hallada.usuario) }));
   }
   if (req.method === 'GET' && ruta === '/api/auth/me') {
     const u = sesiones.get(hashToken(url.searchParams.get('token') || ''));
     if (!u) return responder(res, 401, { error: 'Sesión no válida.' });
-    return responder(res, 200, vistaCuenta(u));
+    return responder(res, 200, vistaCuentaCompleta(u));
+  }
+
+  // 8.20 (Luis): sincronizar la cuenta de este teléfono con el
+  // servidor. Al abrir la app (sesión guardada, sin pedir contraseña
+  // otra vez) la cuenta se registra aquí si aún no estaba —así el
+  // hermano y el amigo aparecen en la lista de Luis— y se baja lo que
+  // el super le haya dado. Con token válido actualiza su colección.
+  if (req.method === 'POST' && ruta === '/api/cuenta/sincronizar') {
+    const body = await leerBody(req);
+    let u = usuarioPorTokenCuenta(body.token);
+    if (!u) {
+      const usuario = String(body.usuario || '').trim().toLowerCase();
+      const correo = String(body.correo || '').trim().toLowerCase() || null;
+      const telefono = body.telefono ? normalizarTelefono(body.telefono) : null;
+      const previa = (usuario && cuentas.has(usuario)
+        ? { usuario, cuenta: cuentas.get(usuario) } : null) ||
+        (correo ? buscarCuentaServidor(correo) : null) ||
+        (telefono ? buscarCuentaServidor(telefono) : null);
+      if (previa) {
+        return responder(res, 409, { codigo: 'ya_registrada',
+          error: 'Esa cuenta ya está en el servidor. Cierra sesión y ' +
+            'vuelve a entrar con tu contraseña para sincronizarla.' });
+      }
+      if (usuario.length < 3 || !/^[a-z0-9_.\-]+$/.test(usuario)) {
+        return responder(res, 400, { error: 'Usuario no válido para sincronizar.' });
+      }
+      cuentas.set(usuario, {
+        nombre: String(body.nombre || usuario).slice(0, 30),
+        avatar: String(body.avatar || 'caballero').slice(0, 30),
+        correo, telefono, rol: rolPorIdentidad(correo, telefono, usuario),
+        coleccion: sanitizarColeccion(body.coleccion),
+        coleccionRev: body.coleccion ? 1 : 0, actualizadoEn: Date.now()
+      });
+      return responder(res, 201, Object.assign(vistaCuentaCompleta(usuario),
+        { token: nuevaSesion(usuario), registrada: true }));
+    }
+    const c = asegurarColeccionCuenta(cuentas.get(u));
+    if (body.nombre) c.nombre = String(body.nombre).slice(0, 30);
+    if (body.avatar) c.avatar = String(body.avatar).slice(0, 30);
+    const correo = String(body.correo || '').trim().toLowerCase() || null;
+    const telefono = body.telefono ? normalizarTelefono(body.telefono) : null;
+    if (correo && !c.correo && !buscarCuentaServidor(correo)) c.correo = correo;
+    if (telefono && !c.telefono && !buscarCuentaServidor(telefono)) c.telefono = telefono;
+    if (rolPorIdentidad(c.correo, c.telefono, u) === 'super') c.rol = 'super';
+    aplicarColeccionCliente(c, body.coleccion, body.baseRev);
+    return responder(res, 200, Object.assign(vistaCuentaCompleta(u),
+      { token: body.token, registrada: true }));
+  }
+  // Cambiar la contraseña también en el servidor (con sesión válida).
+  if (req.method === 'POST' && ruta === '/api/cuenta/clave') {
+    const body = await leerBody(req);
+    const u = usuarioPorTokenCuenta(body.token);
+    if (!u) return responder(res, 401, { error: 'Sesión no válida.' });
+    const clave = String(body.claveNueva || '');
+    if (clave.length < 6) {
+      return responder(res, 400, { error: 'La contraseña debe tener al menos 6 caracteres.' });
+    }
+    const c = cuentas.get(u);
+    c.sal = crypto.randomBytes(12).toString('hex');
+    c.hash = hashClave(clave, c.sal);
+    return responder(res, 200, { ok: true });
+  }
+
+  // 8.20: panel super en servidor — TODOS los registrados, para dar
+  // diamantes/oro, Gold y personajes a distancia. Solo rol super.
+  if (ruta === '/api/admin/usuarios' && req.method === 'GET' ||
+      ruta.startsWith('/api/admin/') && req.method === 'POST') {
+    const body = req.method === 'POST' ? await leerBody(req) : {};
+    const tok = req.method === 'GET' ? url.searchParams.get('token') : body.token;
+    const uSuper = usuarioPorTokenCuenta(tok);
+    if (!uSuper) return responder(res, 401, { error: 'Sesión no válida. Vuelve a entrar.' });
+    if (cuentas.get(uSuper).rol !== 'super') {
+      return responder(res, 403, { error: 'Solo el super usuario puede ver y ajustar cuentas.' });
+    }
+    if (req.method === 'GET') {
+      const usuarios = Array.from(cuentas.keys())
+        .map((u) => vistaCuentaCompleta(u))
+        .sort((a, b) => (a.rol === 'super') === (b.rol === 'super')
+          ? String(a.nombre).localeCompare(String(b.nombre), 'es')
+          : a.rol === 'super' ? -1 : 1);
+      return responder(res, 200, { usuarios });
+    }
+    const objetivo = String(body.usuario || '').trim().toLowerCase();
+    if (!cuentas.has(objetivo)) {
+      return responder(res, 404, { error: 'Ese usuario no está registrado en el servidor.' });
+    }
+    const c = asegurarColeccionCuenta(cuentas.get(objetivo));
+    if (ruta === '/api/admin/ajustar') {
+      const r = COL.ajustarSaldoSuper(c.coleccion, body.campo,
+        Math.max(-1000000, Math.min(1000000, Math.round(+body.cantidad) || 0)));
+      if (r.error) return responder(res, 400, r);
+    } else if (ruta === '/api/admin/pieza') {
+      if (!G.TODAS.includes(body.tipo)) {
+        return responder(res, 400, { error: 'Pieza no válida.' });
+      }
+      COL.activarPiezaSuper(c.coleccion, body.tipo, !!body.activa);
+    } else if (ruta === '/api/admin/piezas') {
+      G.TODAS.forEach((t) => COL.activarPiezaSuper(c.coleccion, t, !!body.activa));
+    } else if (ruta === '/api/admin/gold') {
+      c.coleccion.gold = !!body.gold;
+    } else {
+      return responder(res, 404, { error: 'Ruta no encontrada.' });
+    }
+    c.coleccionRev++;
+    c.actualizadoEn = Date.now();
+    return responder(res, 200, { usuario: vistaCuentaCompleta(objetivo) });
   }
 
   // Lista de salas públicas (lobby): las creadas por otros y la tuya,

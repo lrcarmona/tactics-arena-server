@@ -165,6 +165,77 @@
     return vistaCuenta(hallada.usuario, hallada.cuenta);
   }
 
+  // 8.19 (Luis): lista visible de usuarios para el panel super.
+  // Incluye cuentas locales y colecciones guardadas sin cuenta
+  // (invitado u otras versiones), para que nadie quede invisible.
+  function listarUsuarios(cuentas, colecciones) {
+    cuentas = cuentas || {}; colecciones = colecciones || {};
+    var vistos = {}, lista = [];
+    Object.keys(cuentas).forEach(function (u) {
+      var c = cuentas[u] || {}; vistos[u] = true;
+      lista.push({ usuario: u, nombre: c.nombre || u,
+        avatar: c.avatar || 'caballero', rol: c.rol || 'usuario',
+        correo: c.correo || null, telefono: c.telefono || null,
+        invitado: false });
+    });
+    Object.keys(colecciones).forEach(function (u) {
+      if (vistos[u]) return;
+      lista.push({ usuario: u,
+        nombre: u === 'invitado' ? 'Invitado' : u,
+        avatar: 'caballero', rol: 'usuario', correo: null,
+        telefono: null, invitado: u === 'invitado' });
+    });
+    if (!lista.length) lista.push({ usuario: 'invitado', nombre: 'Invitado',
+      avatar: 'caballero', rol: 'usuario', correo: null, telefono: null,
+      invitado: true });
+    return lista.sort(function (a, b) {
+      if ((a.rol === 'super') !== (b.rol === 'super')) return a.rol === 'super' ? -1 : 1;
+      if (a.invitado !== b.invitado) return a.invitado ? 1 : -1;
+      return String(a.nombre).localeCompare(String(b.nombre), 'es');
+    });
+  }
+
+  // 8.20 (Luis): TODOS los registrados. La lista del panel super une
+  // los usuarios de este telefono con los registrados en el servidor
+  // (hermano y amigo crearon su cuenta en su propio telefono: sin esto
+  // no aparecian). Se reconoce a la misma persona por usuario, correo
+  // o telefono para no duplicarla.
+  function fusionarListasUsuarios(locales, servidor) {
+    var lista = [];
+    function mismaPersona(a, b) {
+      if (a.usuario && b.usuario &&
+          normalizarUsuario(a.usuario) === normalizarUsuario(b.usuario)) return true;
+      if (a.correo && b.correo &&
+          normalizarUsuario(a.correo) === normalizarUsuario(b.correo)) return true;
+      if (a.telefono && b.telefono &&
+          normalizarTelefono(a.telefono) === normalizarTelefono(b.telefono)) return true;
+      return false;
+    }
+    (locales || []).forEach(function (u) {
+      lista.push(Object.assign({}, u, { local: true, servidor: false }));
+    });
+    (servidor || []).forEach(function (u) {
+      var hallado = null;
+      for (var i = 0; i < lista.length; i++) {
+        if (mismaPersona(lista[i], u)) { hallado = lista[i]; break; }
+      }
+      if (hallado) {
+        var local = hallado.local;
+        Object.assign(hallado, u, { local: local, servidor: true,
+          invitado: false });
+      } else {
+        lista.push(Object.assign({}, u,
+          { local: false, servidor: true, invitado: false }));
+      }
+    });
+    return lista.sort(function (a, b) {
+      if ((a.rol === 'super') !== (b.rol === 'super')) return a.rol === 'super' ? -1 : 1;
+      if (!!a.invitado !== !!b.invitado) return a.invitado ? 1 : -1;
+      return String(a.nombre || a.usuario)
+        .localeCompare(String(b.nombre || b.usuario), 'es');
+    });
+  }
+
   var COSMETICOS = {
     dorado: { nombre: 'Marco dorado', precio: 200, color: '#ffd23e' },
     rosa: { nombre: 'Marco rosa mágico', precio: 150, color: '#ff7ac8' },
@@ -207,7 +278,8 @@
     SUPER: SUPER, normalizarTelefono: normalizarTelefono,
     esIdentidadSuper: esIdentidadSuper, buscarCuenta: buscarCuenta,
     asegurarSuperUsuario: asegurarSuperUsuario, cambiarClave: cambiarClave,
-    identidadRegistro: identidadRegistro,
+    identidadRegistro: identidadRegistro, listarUsuarios: listarUsuarios,
+    fusionarListasUsuarios: fusionarListasUsuarios,
     errorRegistro: errorRegistro, crearCuenta: crearCuenta,
     verificarCuenta: verificarCuenta, COSMETICOS: COSMETICOS,
     asegurarMonedas: asegurarMonedas, comprarCosmetico: comprarCosmetico,

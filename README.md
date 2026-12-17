@@ -17,11 +17,23 @@ del juego (`game.js`, copia de `../app/assets/game.js`).
 4. Pegar esa URL en la app, modo En línea, y crear/unirse a una sala.
 
 Notas honestas: en el plan gratis el servidor se duerme sin uso (la
-primera conexión tarda ~1 minuto) y las salas viven en memoria, así que
-si el servidor reinicia, las partidas en curso se pierden. La colección
-de piezas especiales vive en el teléfono de cada jugador (localStorage);
-el servidor no guarda cuentas, solo valida que el equipo enviado sea
-válido y que cada acción sea legal.
+primera conexión tarda ~1 minuto) y salas y cuentas viven en memoria,
+así que si el servidor reinicia, las partidas en curso se pierden y
+cada app vuelve a sincronizar su cuenta al abrirse (la lista de
+registrados se repuebla conforme cada quien abre la app; un regalo
+aplicado justo antes de un reinicio, sin que el otro abra la app,
+se puede perder).
+
+## Cuentas sincronizadas y panel super (v8.20)
+- Al crear cuenta, entrar o abrir la app con sesión guardada, la
+  cuenta se sincroniza: `POST /api/cuenta/sincronizar` (registra la
+  cuenta local si aún no estaba, sin pedir la contraseña otra vez) y
+  registro/login guardan también la colección (oro, diamantes, piezas).
+- `GET /api/admin/usuarios?token=…` (solo super) lista TODOS los
+  registrados; `POST /api/admin/ajustar|pieza|piezas|gold` da o quita
+  diamantes/oro, activa piezas y Gold a distancia. Le llega a cada
+  quien al abrir la app: si el servidor va adelante en revisión, su
+  colección manda en saldos y se fusionan desbloqueadas/estadísticas.
 
 ## Tipos de sala (v2.0)
 - `POST /api/rooms` acepta `tipoJuego`: `normal` (10 vs 10), `rapida`

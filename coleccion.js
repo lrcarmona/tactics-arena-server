@@ -269,6 +269,67 @@
     return premio;
   }
 
+  // 8.20 (Luis): sincronizar cuentas con el servidor. Cuando el
+  // servidor trae una revision mas nueva (p. ej. Luis dio diamantes o
+  // activo una pieza desde su panel), su coleccion manda en saldos,
+  // puntos, Gold y piezas desactivadas; las desbloqueadas se unen y
+  // las estadisticas se quedan con el mayor, para no perder lo jugado
+  // sin conexion ni deshacer lo que el super quito.
+  function fusionarColecciones(servidor, cliente) {
+    var base = crearColeccion();
+    [servidor, cliente].forEach(function (c) {
+      if (!c) return;
+      Object.keys(c).forEach(function (k) {
+        if (base[k] === undefined) base[k] = c[k];
+      });
+    });
+    var srv = servidor || {}, cli = cliente || {};
+    ['monedas','gemas','puntos','gold','temporada','marco',
+     'ultimaRecompensa','racha','ultimosPuntos','reinicioTemporada']
+      .forEach(function (k) {
+        base[k] = srv[k] !== undefined ? srv[k] : cli[k];
+      });
+    if (base.gold === undefined) base.gold = false;
+    base.desactivadas = (srv.desactivadas || []).slice();
+    var des = {};
+    (srv.desbloqueadas || []).concat(cli.desbloqueadas || [])
+      .forEach(function (t) {
+        if (base.desactivadas.indexOf(t) < 0) des[t] = true;
+      });
+    base.desbloqueadas = Object.keys(des);
+    ['partidas','victorias','derrotas','victoriasIA','victoriasDificil',
+     'sinPerder','mejorRacha','torneos','victoriasTemporada']
+      .forEach(function (k) {
+        base[k] = Math.max(+srv[k] || 0, +cli[k] || 0);
+      });
+    base.cosmeticos = Array.from(new Set(
+      (srv.cosmeticos || []).concat(cli.cosmeticos || [])));
+    function unirObjetos(a, b) {
+      var out = {};
+      [a || {}, b || {}].forEach(function (o) {
+        Object.keys(o).forEach(function (k) {
+          var v = o[k];
+          if (v && typeof v === 'object' && !Array.isArray(v)) {
+            out[k] = out[k] || {};
+            Object.keys(v).forEach(function (kk) {
+              out[k][kk] = typeof v[kk] === 'number'
+                ? Math.max(+out[k][kk] || 0, v[kk]) : v[kk];
+            });
+          } else if (out[k] === undefined) out[k] = v;
+        });
+      });
+      return out;
+    }
+    base.eventos = unirObjetos(srv.eventos, cli.eventos);
+    base.porModo = unirObjetos(srv.porModo, cli.porModo);
+    var hist = {};
+    (srv.historialTemporadas || []).concat(cli.historialTemporadas || [])
+      .forEach(function (h) { if (h && h.temporada) hist[h.temporada] = h; });
+    base.historialTemporadas = Object.keys(hist).map(function (k) { return hist[k]; });
+    asegurarPuntos(base);
+    return base;
+  }
+
   var api = {
     RETOS: RETOS, ESPECIALES: ESPECIALES, crearColeccion: crearColeccion,
     eventoDeSemana: eventoDeSemana, progreso: progreso, registrarPartida: registrarPartida,
@@ -278,7 +339,8 @@
     puedeUsar: puedeUsar, puntosPorPartida: puntosPorPartida,
     comprarPieza: comprarPieza, activarGold: activarGold,
     temporadaDe: temporadaDe, asegurarTemporada: asegurarTemporada,
-    activarPiezaSuper: activarPiezaSuper, ajustarSaldoSuper: ajustarSaldoSuper
+    activarPiezaSuper: activarPiezaSuper, ajustarSaldoSuper: ajustarSaldoSuper,
+    fusionarColecciones: fusionarColecciones
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.TacticsColeccion = api;
