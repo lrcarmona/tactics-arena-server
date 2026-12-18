@@ -1,4 +1,4 @@
-// Servidor de Tactics Arena en línea (v8.20): salas públicas en lista,
+// Servidor de Tlachco del Quinto Sol en línea (v8.49): salas públicas en lista,
 // salas privadas por código, matchmaking (Buscar partida) y turnos validados.
 // Node sin dependencias. La colección de piezas especiales vive en el
 // teléfono de cada jugador; el servidor valida equipo (10/6 piezas con
@@ -158,7 +158,7 @@ function vistaSala(sala, tok) {
   const quien = tok ? jugadorPorToken(sala, tok) : null;
   return {
     code: sala.code, status: sala.status, version: sala.version,
-    nombreSala: sala.nombreSala || ('Sala de ' + sala.jugadores[0].nombre),
+    nombreSala: sala.nombreSala || ('Tlachco de ' + sala.jugadores[0].nombre),
     publica: !!sala.publica,
     visibilidad: sala.publica ? 'publica' : 'privada',
     anfitrion: sala.jugadores[0].nombre,
@@ -183,7 +183,7 @@ function jugadorPorToken(sala, tok) {
 function vistaSalaPublica(sala, clienteId) {
   return {
     code: sala.code, status: sala.status,
-    nombreSala: sala.nombreSala || ('Sala de ' + sala.jugadores[0].nombre),
+    nombreSala: sala.nombreSala || ('Tlachco de ' + sala.jugadores[0].nombre),
     publica: !!sala.publica,
     visibilidad: sala.publica ? 'publica' : 'privada',
     anfitrion: sala.jugadores[0].nombre,
@@ -210,8 +210,8 @@ function crearSala(body, datos, publica) {
   const sala = {
     tipoJuego: datos.tipoJuego, temporizador: datos.temporizador,
     tamanoEquipo: datos.tamanoEquipo, mapa: datos.mapa,
-    nombreSala: String(body.nombreSala || ('Sala de ' + nombre)).trim().slice(0, 40) ||
-      ('Sala de ' + nombre),
+    nombreSala: String(body.nombreSala || ('Tlachco de ' + nombre)).trim().slice(0, 40) ||
+      ('Tlachco de ' + nombre),
     publica: !!publica, creadaEn: Date.now(),
     code: codigoSala(), status: 'waiting', version: 1, state: null,
     chat: [{ nombre: 'Arena', texto: publica
@@ -257,7 +257,7 @@ function paginaHtml(res, code, titulo, cuerpo) {
     'Access-Control-Allow-Origin': '*' });
   res.end('<!doctype html><meta name=viewport content="width=device-width,initial-scale=1">' +
     '<body style="font-family:sans-serif;background:#1d2440;color:#ffe9a3;padding:24px;text-align:center">' +
-    '<h2>⚔ Tactics Arena</h2><h3>' + titulo + '</h3>' + cuerpo + '</body>');
+    '<h2>🌞 Tlachco del Quinto Sol</h2><h3>' + titulo + '</h3>' + cuerpo + '</body>');
 }
 async function oauthCallback(req, res, proveedor, url) {
   const cfg = OAUTH[proveedor];
@@ -322,9 +322,9 @@ const server = http.createServer(async (req, res) => {
   const ruta = url.pathname;
   if (req.method === 'OPTIONS') return responder(res, 204, {});
   if (ruta === '/health') return responder(res, 200, { ok: true, salas: salas.size });
-  if (ruta === '/') return responder(res, 200, { ok: true, juego: 'Tactics Arena' });
+  if (ruta === '/') return responder(res, 200, { ok: true, juego: 'Tlachco del Quinto Sol' });
   if (ruta === '/api/config') return responder(res, 200, {
-    version: '8.20', salasPublicas: true, matchmaking: true,
+    version: '8.49', salasPublicas: true, matchmaking: true,
     cuentasSincronizadas: true, usuariosServidor: true,
     oauth: { google: oauthConfigurado('google'), facebook: oauthConfigurado('facebook') } });
   const mOauth = ruta.match(/^\/auth\/(google|facebook)(\/callback)?$/);
@@ -721,6 +721,6 @@ const server = http.createServer(async (req, res) => {
 });
 
 if (require.main === module) {
-  server.listen(PORT, () => console.log('Tactics Arena servidor en puerto ' + PORT));
+  server.listen(PORT, () => console.log('Tlachco del Quinto Sol servidor en puerto ' + PORT));
 }
 module.exports = server;

@@ -237,10 +237,10 @@
   }
 
   var COSMETICOS = {
-    dorado: { nombre: 'Marco dorado', precio: 200, color: '#ffd23e' },
-    rosa: { nombre: 'Marco rosa mágico', precio: 150, color: '#ff7ac8' },
-    cian: { nombre: 'Marco cian cristal', precio: 150, color: '#57e6ff' },
-    morado: { nombre: 'Marco morado arcano', precio: 250, color: '#b57aff' }
+    dorado: { nombre: 'Marco dorado', precio: 200, gemas: 4, color: '#ffd23e' },
+    rosa: { nombre: 'Marco rosa mágico', precio: 150, gemas: 3, color: '#ff7ac8' },
+    cian: { nombre: 'Marco cian cristal', precio: 150, gemas: 3, color: '#57e6ff' },
+    morado: { nombre: 'Marco morado arcano', precio: 250, gemas: 5, color: '#b57aff' }
   };
   function asegurarMonedas(col) {
     if (col.monedas === undefined) col.monedas = 100;
@@ -249,17 +249,21 @@
     if (col.marco === undefined) col.marco = '';
     return col;
   }
-  function comprarCosmetico(col, id, esSuper) {
+  function comprarCosmetico(col, id, esSuper, moneda) {
     asegurarMonedas(col);
     var c = COSMETICOS[id];
     if (!c) return { error: 'Cosmético no encontrado.' };
     if (col.cosmeticos.indexOf(id) >= 0) { col.marco = id; return { ok: true, yaEraTuyo: true }; }
     if (esSuper) { col.cosmeticos.push(id); col.marco = id; return { ok: true, super: true }; }
-    if (col.monedas < c.precio) {
-      return { error: 'Te faltan ' + (c.precio - col.monedas) + ' monedas. Gana partidas para juntar más.' };
+    moneda = moneda === 'gemas' ? 'gemas' : 'monedas';
+    var precio = moneda === 'gemas' ? c.gemas : c.precio;
+    if (col[moneda] < precio) {
+      return { error: 'Te faltan ' + (precio - col[moneda]) + ' ' +
+        (moneda === 'gemas' ? 'diamantes 💎' : 'monedas 🪙') +
+        '. Gana partidas para juntar más.' };
     }
-    col.monedas -= c.precio; col.cosmeticos.push(id); col.marco = id;
-    return { ok: true };
+    col[moneda] -= precio; col.cosmeticos.push(id); col.marco = id;
+    return { ok: true, precio: precio, moneda: moneda, saldo: col[moneda] };
   }
   function claveDia(fecha) {
     var d = fecha || new Date();

@@ -1,7 +1,7 @@
-// Colección de la arena: la cuenta registrada acumula puntos por
-// victorias y desbloquea unidades avanzadas en la tienda; las élite
-// (dragones y especiales) son para miembros Gold. Sin cobro real:
-// Gold se activa con puntos ganados jugando.
+// Colección de la arena: la cuenta registrada acumula puntos,
+// monedas y diamantes jugando y compra unidades/Gold en la tienda
+// con cualquiera de esas tres monedas del juego; las élite
+// (dragones y especiales) son para miembros Gold. Sin cobro real.
 // Lógica pura (app + pruebas). La app la guarda en localStorage del teléfono.
 (function (global) {
   'use strict';
@@ -17,19 +17,43 @@
   // Catálogo de campeones. Los de la hueste inicial son libres;
   // avanzadas con puntos; élite solo para miembros Gold (+ puntos).
   var CATALOGO = {
-    torrebarrera: { nivel: 'avanzada', precio: 300 },
-    espiritu:     { nivel: 'avanzada', precio: 300 },
-    golemlodo:    { nivel: 'avanzada', precio: 350 },
-    furgon:       { nivel: 'avanzada', precio: 400 },
-    torrerayo:    { nivel: 'avanzada', precio: 450 },
-    golememboscada:{ nivel: 'avanzada', precio: 500 },
-    jinete:       { nivel: 'elite', precio: 700 },
-    bruja:        { nivel: 'elite', precio: 800 },
-    golemhielo:   { nivel: 'elite', precio: 900 },
-    dragontirano: { nivel: 'elite', precio: 1000 },
-    dragon:       { nivel: 'elite', precio: 1200 }
+    torrebarrera: { nivel: 'avanzada', precio: 300, monedas: 300, gemas: 3 },
+    espiritu:     { nivel: 'avanzada', precio: 300, monedas: 300, gemas: 3 },
+    golemlodo:    { nivel: 'avanzada', precio: 350, monedas: 350, gemas: 4 },
+    furgon:       { nivel: 'avanzada', precio: 400, monedas: 400, gemas: 4 },
+    torrerayo:    { nivel: 'avanzada', precio: 450, monedas: 450, gemas: 5 },
+    golememboscada:{ nivel: 'avanzada', precio: 500, monedas: 500, gemas: 5 },
+    jinete:       { nivel: 'elite', precio: 700, monedas: 700, gemas: 7 },
+    bruja:        { nivel: 'elite', precio: 800, monedas: 800, gemas: 8 },
+    golemhielo:   { nivel: 'elite', precio: 900, monedas: 900, gemas: 9 },
+    dragontirano: { nivel: 'elite', precio: 1000, monedas: 1000, gemas: 10 },
+    dragon:       { nivel: 'elite', precio: 1200, monedas: 1200, gemas: 12 }
   };
   var PRECIO_GOLD = 1500; // puntos, sin dinero real
+  var PRECIO_GOLD_MONEDAS = 1500;
+  var PRECIO_GOLD_GEMAS = 15;
+  var MONEDAS_TIENDA = {
+    puntos: { campo: 'puntos', icono: '🏅', nombre: 'puntos' },
+    monedas: { campo: 'monedas', icono: '🪙', nombre: 'monedas' },
+    gemas: { campo: 'gemas', icono: '💎', nombre: 'diamantes' }
+  };
+  function asegurarSaldosTienda(col) {
+    asegurarPuntos(col);
+    if (col.monedas === undefined) col.monedas = 100;
+    if (col.gemas === undefined) col.gemas = 5;
+    return col;
+  }
+  function precioEn(item, moneda) {
+    if (!item) return 0;
+    if (moneda === 'monedas') return item.monedas;
+    if (moneda === 'gemas') return item.gemas;
+    return item.precio;
+  }
+  function precioGoldEn(moneda) {
+    if (moneda === 'monedas') return PRECIO_GOLD_MONEDAS;
+    if (moneda === 'gemas') return PRECIO_GOLD_GEMAS;
+    return PRECIO_GOLD;
+  }
   // Temporadas como el original: cada mes calendario es una
   // temporada; al cambiar, puntos, Gold y desbloqueos se reinician
   // (queda el historial). Válido en todos los modos de juego.
@@ -107,35 +131,45 @@
     if (col.gold) pts = Math.round(pts * 1.5); // Gold: +50%
     return pts;
   }
-  function comprarPieza(col, tipo, registrada) {
-    asegurarPuntos(col);
+  function comprarPieza(col, tipo, registrada, moneda, esSuper) {
+    asegurarSaldosTienda(col);
     var item = CATALOGO[tipo];
     if (!item) return { error: 'Esa pieza ya es básica y libre.' };
-    if (registrada === false) return { error: 'Crea tu cuenta o inicia sesión: solo la cuenta registrada acumula puntos y desbloquea piezas.' };
     if (col.desbloqueadas.indexOf(tipo) >= 0) return { ok: true, yaEraTuya: true };
+    moneda = MONEDAS_TIENDA[moneda] ? moneda : 'puntos';
+    if (esSuper) {
+      col.desactivadas = col.desactivadas.filter(function (t) { return t !== tipo; });
+      col.desbloqueadas.push(tipo);
+      return { ok: true, precio: 0, moneda: moneda, super: true };
+    }
+    if (registrada === false) return { error: 'Crea tu cuenta o inicia sesión: solo la cuenta registrada compra y desbloquea piezas en la tienda.' };
     if (item.nivel === 'elite' && !col.gold) {
-      return { error: 'Pieza élite: primero activa tu membresía Gold con ' +
-        PRECIO_GOLD + ' puntos (sin cobro real).' };
+      return { error: 'Pieza élite: primero activa tu membresía Gold en la tienda.' };
     }
-    if (col.puntos < item.precio) {
-      return { error: 'Te faltan ' + (item.precio - col.puntos) +
-        ' puntos. Gana partidas: +100 por victoria.' };
+    var precio = precioEn(item, moneda), datos = MONEDAS_TIENDA[moneda];
+    if (col[datos.campo] < precio) {
+      return { error: 'Te faltan ' + (precio - col[datos.campo]) + ' ' +
+        datos.nombre + ' ' + datos.icono + ' para comprar esta pieza.' };
     }
-    col.puntos -= item.precio;
+    col[datos.campo] -= precio;
+    col.desactivadas = col.desactivadas.filter(function (t) { return t !== tipo; });
     col.desbloqueadas.push(tipo);
-    return { ok: true, precio: item.precio };
+    return { ok: true, precio: precio, moneda: moneda, saldo: col[datos.campo] };
   }
-  function activarGold(col, registrada) {
-    asegurarPuntos(col);
-    if (registrada === false) return { error: 'Crea tu cuenta o inicia sesión para ser miembro Gold.' };
+  function activarGold(col, registrada, moneda, esSuper) {
+    asegurarSaldosTienda(col);
     if (col.gold) return { ok: true, yaEraGold: true };
-    if (col.puntos < PRECIO_GOLD) {
-      return { error: 'Te faltan ' + (PRECIO_GOLD - col.puntos) +
-        ' puntos para Gold. Gana partidas: +100 por victoria, sin cobro real.' };
+    moneda = MONEDAS_TIENDA[moneda] ? moneda : 'puntos';
+    if (esSuper) { col.gold = true; return { ok: true, precio: 0, moneda: moneda, super: true }; }
+    if (registrada === false) return { error: 'Crea tu cuenta o inicia sesión para ser miembro Gold.' };
+    var precio = precioGoldEn(moneda), datos = MONEDAS_TIENDA[moneda];
+    if (col[datos.campo] < precio) {
+      return { error: 'Te faltan ' + (precio - col[datos.campo]) + ' ' +
+        datos.nombre + ' ' + datos.icono + ' para Gold. Sin cobro real.' };
     }
-    col.puntos -= PRECIO_GOLD;
+    col[datos.campo] -= precio;
     col.gold = true;
-    return { ok: true };
+    return { ok: true, precio: precio, moneda: moneda, saldo: col[datos.campo] };
   }
 
 
@@ -335,6 +369,10 @@
     eventoDeSemana: eventoDeSemana, progreso: progreso, registrarPartida: registrarPartida,
     ranking: ranking, logros: logros, registrarTorneo: registrarTorneo,
     CATALOGO: CATALOGO, PRECIO_GOLD: PRECIO_GOLD,
+    PRECIO_GOLD_MONEDAS: PRECIO_GOLD_MONEDAS,
+    PRECIO_GOLD_GEMAS: PRECIO_GOLD_GEMAS,
+    MONEDAS_TIENDA: MONEDAS_TIENDA, asegurarSaldosTienda: asegurarSaldosTienda,
+    precioEn: precioEn, precioGoldEn: precioGoldEn,
     asegurarPuntos: asegurarPuntos, esDesbloqueable: esDesbloqueable,
     puedeUsar: puedeUsar, puntosPorPartida: puntosPorPartida,
     comprarPieza: comprarPieza, activarGold: activarGold,

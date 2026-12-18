@@ -1,4 +1,6 @@
-// Tactics Arena: la Guerra del Quinto Sol.
+// Tlachco del Quinto Sol: estrategia por turnos en la arena de obsidiana.
+// 8.21 (Luis): nuevo nombre y logotipo; cada personaje lleva su
+// historia flotando a un costado en galeria, detalle, visor y lobby.
 // Cada 52 años, al cerrarse la atadura de los años, el sol Tonatiuh
 // se apaga sobre el lago de Texcoco. Dos casas hermanas, la Casa del
 // Lago (azul, Tenochtitlan) y la Casa del Fuego (roja, Tlatelolco),
@@ -121,6 +123,33 @@
   var AVANZADAS = ['torrebarrera', 'espiritu', 'golemlodo', 'furgon',
     'torrerayo', 'golememboscada'];
   var ELITES = ['jinete', 'bruja', 'golemhielo', 'dragontirano', 'dragon'];
+
+  // 8.21 (Luis): la historia de cada personaje, para mostrarla
+  // flotando a su costado en la pantalla (galeria, detalle, visor
+  // grande y heroe del lobby). La desc corta sigue en la ficha.
+  var HISTORIAS = {
+    caballero: 'Nació entre las chinampas de Tenochtitlan y de niño remaba llevando flores al mercado. En su primera guerra capturó a un rival sin herirlo y los sacerdotes le dieron la piel de jaguar. Desde entonces pelea en primera línea: dice que su chimalli no protege solo su cuerpo, protege el amanecer de su casa.',
+    arquero: 'Creció cazando patos entre los tulares del lago, donde aprendió a leer el viento antes de soltar la flecha. Una pluma de quetzal cayó sobre su arco el día que entró a la orden del águila. En el tlachco espera paciente: un solo tiro suyo puede cambiar el turno.',
+    mago: 'De joven miró demasiado tiempo un espejo de obsidiana y vio en él dos futuros peleando. Tezcatlipoca le dejó quedarse con el espejo a cambio de servirle en la arena. Cada cruz que quiebra es un destino que él eligió romper.',
+    clerigo: 'Aprendió el canto de flores de su abuela, partera de Xochiquetzal, mientras ayudaba a nacer a medio barrio. Su voz no conoce distancias: viaja con el viento del lago hasta el aliado más lejano. Cuando canta, hasta las piedras del tlachco parecen florecer.',
+    golem: 'Fue tallado de una sola piedra del Templo Mayor y despertó cuando el primer Fuego Nuevo tocó su pecho de serpientes. No habla, pero los guerreros duermen tranquilos junto a él. Si la tierra tiembla a su alrededor, es que la montaña decidió pelear.',
+    asesino: 'Bajó de Tamoanchan convertida en mariposa de obsidiana, con cuchillos en vez de alas. Gira tan rápido que solo alcanzan a verla quienes están pegados a sus lados. Y si su vida casi se apaga, su último vuelo se vuelve explosión de estrellas negras.',
+    piromante: 'Guarda el fuego turquesa que arde en el centro del mundo, el que nunca debe apagarse. Su brasero ha encendido templos, cocinas y corazones valientes. En la arena lo deja caer en cruz, para recordar que el fuego también sabe dibujar.',
+    encantadora: 'Xochipilli aprendió música antes que a caminar y su flauta hacía bailar a las flores del jardín. No levanta armas: devuelve el turno a un aliado como el amanecer devuelve el día. Quien escucha su canto pelea dos veces.',
+    dragon: 'Quetzalcóatl bajó del cielo trayendo el viento, el calendario y la promesa de volver. Su cuerpo de serpiente emplumada cruza la arena volando, sin tocar las casillas. Su aliento no quema: barre en línea recta todo lo que se le atraviesa.',
+    bruja: 'Mictecacíhuatl reina en el Mictlán, donde guarda los huesos de quienes ya cruzaron los nueve niveles. Sube al tlachco solo cuando el sol está por apagarse. Sus espinas negras viajan en línea recta y dejan veneno de ultratumba.',
+    golemhielo: 'Tláloc lo formó con granizo de la cima del monte y le dio un corazón de tormenta. No busca herir: congela el paso y roba el próximo turno, como la helada roba la mañana. Donde pisa, el lago se queda quieto.',
+    jinete: 'Xólotl guía a las almas en su viaje y conoce todos los caminos, incluso los que cruzan la arena. Su xoloitzcuintle huele el miedo antes que nadie. Cuando carga, llega desde lejos y golpea como trueno que encontró su blanco.',
+    torrebarrera: 'Este altar de jade fue levantado en la orilla del tlachco por canteros de las dos casas, cuando aún eran hermanas. No se mueve porque su promesa es quedarse: proteger a los aliados pegados y cortar el avance enemigo. Su muro ha visto pasar generaciones de campeones.',
+    torrerayo: 'Consagrado a Ehécatl, el viento que anuncia la lluvia, su cristal turquesa guarda un rayo que nunca duerme. No se mueve de su sitio, pero su descarga cruza la arena sin que armadura alguna la detenga. Es daño verdadero: el cielo no negocia.',
+    dragontirano: 'Cipactli existía antes que la tierra: de su cuerpo se hicieron los montes y los ríos. Duerme bajo el lago y solo despierta cuando el Quinto Sol peligra. Sus fauces primordiales no conocen escudo que las frene.',
+    furgon: 'El ahuízotl arrastraba ofrendas por los canales y aprendió a embestir con todo su peso. Los descuidados que se acercaban a la orilla desaparecían entre las aguas. En el tlachco carga de frente, como una canoa de guerra sin frenos.',
+    espiritu: 'Este chaneque escapó de un manantial llevando humo en vez de sombra. Es rápido, frágil y travieso: nadie lo atrapa dos veces en el mismo cuadro. Su nube venenosa enferma en cruz a quien se agrupe demasiado.',
+    golemlodo: 'Nació del lodo del lago de Texcoco, amasado por siglos de chinampas y templos hundidos. Es lento y pesadísimo, pero su lodo atrapa los pies de quien se le pega. Pelear contra él es pelear contra el propio lago.',
+    golememboscada: 'Tallado en obsidiana negra, aprendió a esperar en la sombra del tlachco sin respirar. Aparece junto al enemigo donde nadie lo esperaba, con las cuchillas ya en el aire. Su primera lección fue simple: la sorpresa también es un arma.'
+  };
+  TODAS.forEach(function (t) { CLASSES[t].historia = HISTORIAS[t] || CLASSES[t].desc; });
+  var NOMBRE_JUEGO = 'Tlachco del Quinto Sol';
   var EQUIPO_CLASICO = ['caballero', 'arquero', 'mago', 'clerigo', 'golem',
     'asesino', 'piromante', 'encantadora', 'dragon', 'jinete'];
 
@@ -152,6 +181,19 @@
     golememboscada: 27
   };
   var PODER_AREA_HABILIDAD = { mago: 10, piromante: 15, torrerayo: 15 };
+  // 8.47 (Luis): como en el juego original NO hay ataque de
+  // oportunidad al salir de una casilla ni al huir. Lo que sí
+  // hay es bloqueo por orientación contra daño físico o de
+  // proyectil: de frente se usa el bloqueo base completo, por
+  // el flanco la mitad y por la espalda 0%. Si bloquea, el
+  // daño queda en 0. La magia y el daño verdadero lo ignoran.
+  var TABLA_BLOQUEO = {
+    caballero: 25, arquero: 15, mago: 5, clerigo: 5, golem: 20,
+    asesino: 20, piromante: 5, encantadora: 5, dragon: 10,
+    bruja: 5, golemhielo: 15, jinete: 10, torrebarrera: 30,
+    torrerayo: 0, dragontirano: 10, furgon: 10, espiritu: 10,
+    golemlodo: 15, golememboscada: 10
+  };
   var FORMULA_DANO = 'Daño real = (Poder + Bonos) × (1 - (Armadura + ' +
     'Bonos de armadura)/100), redondeo .5 hacia arriba.';
   TODAS.forEach(function (t) {
@@ -163,7 +205,7 @@
     CLASSES[t].dano = v[0]; // compatibilidad: dano = Poder base
     CLASSES[t].armaduraFisica = v[1];
     CLASSES[t].armaduraMagica = v[1];
-    CLASSES[t].bloqueo = 0;
+    CLASSES[t].bloqueo = TABLA_BLOQUEO[t] || 0;
     CLASSES[t].poderHabilidad = PODER_HABILIDAD[t] || 0;
     CLASSES[t].sinDanoDirecto = ['clerigo', 'encantadora',
       'torrebarrera', 'golemhielo'].indexOf(t) >= 0;
@@ -705,7 +747,7 @@
       units: units, turn: 0, turnNumber: 1, tamano: tamano,
       limiteTurnos: opciones.limiteTurnos || 80,
       movedUnitId: null, attackedUnitId: null, defensaPendienteId: null, undo: null, winner: null, repeticiones: {},
-      pasesSeguidos: 0, primerEquipoPase: null, oportunidadUsada: {},
+      pasesSeguidos: 0, primerEquipoPase: null,
       rng: (semilla || Math.floor(Math.random() * 2147483646) + 1) >>> 0,
       log: []
     };
@@ -843,10 +885,22 @@
   // (Poder + Bonos), sin que la Armadura, el frente, el Guardián
   // de Piedra ni el Altar de Barrera lo reduzcan. Aplica a su
   // ataque base, su especial en cruz, su salpicadura a casilla
-  // vacía y su ataque de oportunidad.
+  // vacía. Tampoco se puede bloquear por orientación.
   function esDanoVerdadero(atacante) {
     return !!(atacante && CLASSES[atacante.tipo] &&
       CLASSES[atacante.tipo].danoVerdadero);
+  }
+  // 8.47: bloqueo por orientación (frontal/lateral/espalda).
+  function probabilidadBloqueo(atacante, objetivo) {
+    if (!atacante || !objetivo || esDanoVerdadero(atacante)) return 0;
+    if (!CLASSES[atacante.tipo] ||
+        CLASSES[atacante.tipo].tipoAtaque !== 'fisico') return 0;
+    var base = (CLASSES[objetivo.tipo] &&
+      CLASSES[objetivo.tipo].bloqueo) || 0;
+    var pos = posicionAtaque(atacante, objetivo);
+    if (pos === 'frente') return base;
+    if (pos === 'flanco') return Math.round(base / 2);
+    return 0; // espalda: impacto garantizado, sin bloqueo
   }
   function calculoDano(state, atacante, objetivo, poderBase, bonosExtra) {
     var bonos = bonosPoder(state, atacante) + (bonosExtra || 0);
@@ -857,13 +911,27 @@
       bonosArmadura: verdadero ? 0 : ba.total,
       armaduraTotal: verdadero ? 0
         : Math.max(0, Math.min(85, armadura + ba.total)),
-      posicion: ba.posicion, piedra: !verdadero && ba.piedra > 0,
+      posicion: ba.posicion,
+      bloqueo: probabilidadBloqueo(atacante, objetivo),
+      piedra: !verdadero && ba.piedra > 0,
       barrera: !verdadero && ba.barrera > 0, danoVerdadero: verdadero,
       dano: verdadero ? Math.max(0, (poderBase || 0) + bonos)
         : danoFormula(poderBase, bonos, armadura, ba.total) };
   }
   function danarFormula(state, atacante, objetivo, poderBase, nota, bonosExtra) {
     var calc = calculoDano(state, atacante, objetivo, poderBase, bonosExtra);
+    // 8.47: tirada de bloqueo por orientación. Solo daño físico
+    // o de proyectil; de frente base completa, flanco mitad,
+    // espalda 0%. Si bloquea, no entra daño.
+    if (calc.bloqueo > 0 && tirar(state) * 100 < calc.bloqueo) {
+      state.log.push('🛡 BLOQUEADO: ' + etiqueta(objetivo) +
+        ' bloquea el golpe ' +
+        (calc.posicion === 'frente' ? 'de frente' : 'por el flanco') +
+        ' (' + calc.bloqueo + '% de bloqueo por orientación); ' +
+        etiqueta(atacante) + ' no hace daño' +
+        (nota ? ' (' + nota + ')' : '') + '.');
+      return 0;
+    }
     danar(state, atacante, objetivo, calc.dano,
       (nota ? nota + '; ' : '') + 'Poder ' + calc.poder +
       (calc.bonos ? '+' + calc.bonos : '') +
@@ -915,7 +983,8 @@
     var calc = calculoDano(state, atacante, objetivo, ca.poder, 0);
     return {
       esCura: false, dano: calc.dano, danoCritico: calc.dano,
-      danoBloqueado: calc.dano, acierto: 100, critico: 0, bloqueo: 0,
+      danoBloqueado: 0, acierto: 100 - calc.bloqueo, critico: 0,
+      bloqueo: calc.bloqueo,
       posicion: calc.posicion, tipoAtaque: ca.tipoAtaque,
       poder: calc.poder, bonos: calc.bonos,
       armadura: calc.armadura, bonosArmadura: calc.bonosArmadura,
@@ -1291,6 +1360,22 @@
   // actual). Solo entonces se aplica la recuperación y pasa el
   // turno. Si la acción ganó la partida, no hay fase de defensa.
   function entrarFaseDefensa(state, u, facing) {
+    // Si la unidad cayo con su propia accion (area amiga), no
+    // hay fase de defensa: su activacion termina y pasa el
+    // turno. Antes quedaba defensa pendiente de una muerta y
+    // confirmar fallaba («No hay fase de defensa pendiente»).
+    if (!u.vivo) {
+      state.undo = null;
+      state.movedUnitId = null;
+      state.attackedUnitId = null;
+      state.defensaPendienteId = null;
+      revisarVictoria(state);
+      if (state.winner === null) {
+        registrarFinTurno(state, state.turn, false);
+        pasarTurno(state, false);
+      }
+      return { ok: true, fin: true, murio: true, unitId: u.id };
+    }
     if (facing !== undefined && [0, 1, 2, 3].indexOf(facing) >= 0) u.facing = facing;
     state.undo = null;
     revisarVictoria(state);
@@ -1369,7 +1454,8 @@
     state.movedUnitId = null;
     state.attackedUnitId = null;
     state.defensaPendienteId = null;
-    state.log.push('🛡 ' + etiqueta(u) + ' queda defendiendo hacia el ' +
+    state.log.push('🛡 ✓ Fase de defensa confirmada: ' + etiqueta(u) +
+      ' queda defendiendo hacia el ' +
       NOMBRES_DIR[u.facing] + '.' + (ataco
         ? ' ⏳ Enfriamiento: ' + u.recuperacion + ' turno(s) de su casa sin actuar.'
         : ''));
@@ -1409,13 +1495,6 @@
     state.attackedUnitId = null;
     state.defensaPendienteId = null;
     state.undo = null;
-    // 8.12: el ataque de oportunidad se renueva al empezar el
-    // turno de su casa (una reacción por ronda enemiga).
-    if (state.oportunidadUsada) {
-      state.units.forEach(function (u) {
-        if (u.team === state.turn) delete state.oportunidadUsada[u.id];
-      });
-    }
     state.units.forEach(function (u) {
       if (u.team === state.turn) {
         // 8.6: el primer turno de su casa tras atacar/usar la
@@ -1467,15 +1546,11 @@
     }
   }
 
-  // 8.12 (Luis): oportunidad de ataque y defensa. Si una pieza
-  // ENTRA en el área de ataque de un enemigo (algún cuadro de su
-  // camino queda al alcance y a la vista de ese enemigo, y su
-  // cuadro de salida estaba fuera), ese enemigo le hace un ataque
-  // de oportunidad con su Poder base, una vez por ronda. La pieza
-  // que entra se defiende con su Armadura y su frente (de frente
-  // protege más, por la espalda menos); si sobrevive, conserva su
-  // ataque y su fase de defensa normales. Soporte sin daño
-  // directo no hace oportunidad; paralizado tampoco.
+  // 8.47 (Luis): como en el juego original, NO existe ataque
+  // de oportunidad: salir de una casilla continua, intentar
+  // huir o pasar junto a un enemigo no provoca ningún golpe
+  // gratuito de reacción. La defensa por orientación es el
+  // bloqueo frontal/lateral/espalda (probabilidadBloqueo).
   function enAreaAtaque(state, enemigo, x, y) {
     if (!enemigo.vivo || enemigo.paralizado > 0 ||
         CLASSES[enemigo.tipo].sinDanoDirecto) return false;
@@ -1483,53 +1558,24 @@
       return c.x === x && c.y === y;
     });
   }
-  function enemigosConOportunidad(state, u, desde, camino) {
-    return state.units.filter(function (e) {
-      return e.vivo && e.team !== u.team &&
-        !(state.oportunidadUsada || {})[e.id] &&
-        !enAreaAtaque(state, e, desde.x, desde.y) &&
-        camino.some(function (c) {
-          return enAreaAtaque(state, e, c.x, c.y);
-        });
-    }).sort(function (a, b) {
-      return distancia(a, u) - distancia(b, u) ||
-        (a.id < b.id ? -1 : 1);
-    });
+  // Casilla continua = pegada por un lado (4 lados). La
+  // diagonal no es continua.
+  function esAdyacente(a, b) {
+    return Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1;
   }
-  // Para pintar en la app las casillas de desplazamiento que
-  // dispararían oportunidad (⚡), sin aplicar nada.
-  function peligroOportunidad(state, u, x, y, camino) {
-    var cuadros = (camino && camino.length) ? camino : [{ x: x, y: y }];
-    return state.units.some(function (e) {
-      return e.vivo && e.team !== u.team &&
-        !(state.oportunidadUsada || {})[e.id] &&
-        !enAreaAtaque(state, e, u.x, u.y) &&
-        cuadros.some(function (c) {
-          return enAreaAtaque(state, e, c.x, c.y);
-        });
-    });
-  }
-  function aplicarOportunidad(state, u, desde, camino) {
-    var golpes = [];
-    enemigosConOportunidad(state, u, desde, camino).forEach(function (e) {
-      if (!u.vivo) return;
-      state.oportunidadUsada = state.oportunidadUsada || {};
-      state.oportunidadUsada[e.id] = true;
-      var pos = posicionAtaque(e, u);
-      var hpAntes = u.hp;
-      state.log.push('⚡ ' + etiqueta(e) + ' hace ataque de oportunidad a ' +
-        etiqueta(u) + ' por entrar en su área de ataque; ' +
-        etiqueta(u) + ' se defiende ' +
-        (pos === 'frente' ? 'de frente' : 'por la ' + pos) + '.');
-      danarFormula(state, e, u, CLASSES[e.tipo].poder,
-        'ataque de oportunidad; defensa ' + pos);
-      if (e.tipo === 'espiritu' && u.vivo) {
-        u.veneno = 2;
-        state.log.push('☠ ' + etiqueta(u) + ' queda envenenado por el humo.');
-      }
-      golpes.push({ unitId: e.id, dano: hpAntes - u.hp, hp: u.hp });
-    });
-    return golpes;
+  // 8.29 (Luis): confirmar fases de ataque, movimiento y
+  // defensa. Una sola fuente para la app: cada fase queda
+  // 'confirmada', 'en-curso', 'pendiente' o 'no-aplica'
+  // (torres/altares no tienen fase de movimiento).
+  function fasesActivacion(state, u) {
+    if (!u) return { movimiento: 'pendiente', ataque: 'pendiente',
+      defensa: 'pendiente' };
+    return {
+      movimiento: esInmovil(u) ? 'no-aplica'
+        : (state.movedUnitId === u.id ? 'confirmada' : 'pendiente'),
+      ataque: state.attackedUnitId === u.id ? 'confirmada' : 'pendiente',
+      defensa: state.defensaPendienteId === u.id ? 'en-curso' : 'pendiente'
+    };
   }
 
   function aplicarAccion(state, team, accion) {
@@ -1538,7 +1584,6 @@
     if (state.defensaPendienteId === undefined) state.defensaPendienteId = null;
     if (state.pasesSeguidos === undefined) state.pasesSeguidos = 0;
     if (state.primerEquipoPase === undefined) state.primerEquipoPase = null;
-    if (state.oportunidadUsada === undefined) state.oportunidadUsada = {};
     if (state.winner !== null) return { ok: false, error: 'La partida ya terminó.' };
     if (!accion || !accion.type) return { ok: false, error: 'Acción inválida.' };
     if (accion.type === 'surrender') {
@@ -1673,7 +1718,6 @@
       })[0];
       if (!destino) return { ok: false, error: 'Casilla fuera de alcance.' };
       state.undo = { unitId: u.id, x: u.x, y: u.y, facing: u.facing };
-      var desdeMovimiento = { x: u.x, y: u.y };
       var pasos = destino.camino;
       if (pasos.length >= 2) {
         var penultimo = pasos[pasos.length - 2];
@@ -1684,33 +1728,18 @@
       u.x = accion.x; u.y = accion.y;
       capturarTorre(state, u);
       state.movedUnitId = u.id;
-      state.log.push(etiqueta(u) + ' se mueve y mira al ' + NOMBRES_DIR[u.facing] + '.');
-      // 8.12: entrar en el área de ataque enemiga da oportunidad
-      // de ataque al enemigo y defensa (frente/armadura) a quien
-      // entra. Si cae, su activación termina y pasa el turno.
-      var oportunidad = aplicarOportunidad(state, u, desdeMovimiento, pasos);
-      if (!u.vivo) {
-        state.undo = null;
-        revisarVictoria(state);
-        if (state.winner === null) {
-          registrarFinTurno(state, team, false);
-          pasarTurno(state, false);
-        } else {
-          state.movedUnitId = null;
-          state.attackedUnitId = null;
-          state.defensaPendienteId = null;
-        }
-        return { ok: true, camino: pasos, oportunidad: oportunidad,
-          murioOportunidad: true, unitId: u.id };
-      }
+      state.log.push('👟 ' + etiqueta(u) + ' se mueve y mira al ' +
+        NOMBRES_DIR[u.facing] + '. ✓ Fase de movimiento confirmada.');
+      // 8.47: sin ataque de oportunidad al salir/huir, como en
+      // el original: moverse nunca provoca un golpe de reacción.
       // Atacó primero y ahora se movió: activación completa, sigue
       // la fase de defensa obligatoria antes de pasar el turno.
       if (state.attackedUnitId === u.id) {
         var resultadoMover = entrarFaseDefensa(state, u, u.facing);
-        return { ok: true, camino: pasos, oportunidad: oportunidad,
+        return { ok: true, camino: pasos,
           defensaPendiente: !!resultadoMover.defensaPendiente, unitId: u.id };
       }
-      return { ok: true, camino: pasos, oportunidad: oportunidad };
+      return { ok: true, camino: pasos };
     }
 
     if (accion.type === 'attack') {
@@ -1759,7 +1788,7 @@
           revisarVictoria(state);
           if (state.winner === null) {
             state.log.push(etiqueta(u) +
-              ' ya atacó: aún puede moverse o terminar su turno.');
+              ' ✓ Fase de ataque confirmada: aún puede moverse o terminar su turno.');
           }
         }
         return { ok: true, casillaVacia: true, victimas: victimas.length,
@@ -1813,7 +1842,7 @@
         state.undo = null;
         revisarVictoria(state);
         if (state.winner === null) {
-          state.log.push(etiqueta(u) + ' ya atacó: aún puede moverse o terminar su turno.');
+          state.log.push(etiqueta(u) + ' ✓ Fase de ataque confirmada: aún puede moverse o terminar su turno.');
         }
       }
       return { ok: true,
@@ -1863,9 +1892,9 @@
           });
         } else {
           pegados.forEach(function (o2) {
-            danarFormula(state, u, o2, CLASSES[u.tipo].poderHabilidad,
-              hab.nombre);
-            if (o2.vivo && u.tipo === 'golemlodo') {
+            var danoPegado = danarFormula(state, u, o2,
+              CLASSES[u.tipo].poderHabilidad, hab.nombre);
+            if (danoPegado > 0 && o2.vivo && u.tipo === 'golemlodo') {
               o2.ralentizado = true;
               state.log.push('🐌 ' + etiqueta(o2) + ' queda ralentizado.');
             }
@@ -1880,8 +1909,9 @@
         state.log.push(CLASSES[u.tipo].icono + ' ' + etiqueta(u) + ' usa ' + hab.nombre + '.');
         if (u.tipo === 'caballero') danarFormula(state, u, t, CLASSES.caballero.poderHabilidad, hab.nombre);
         else if (u.tipo === 'dragontirano') {
-          danarFormula(state, u, t, CLASSES.dragontirano.poderHabilidad, hab.nombre);
-          if (t.vivo) { t.veneno = 2; state.log.push('☠ ' + etiqueta(t) + ' queda envenenado.'); }
+          var danoTirano = danarFormula(state, u, t,
+            CLASSES.dragontirano.poderHabilidad, hab.nombre);
+          if (danoTirano > 0 && t.vivo) { t.veneno = 2; state.log.push('☠ ' + etiqueta(t) + ' queda envenenado.'); }
         }
         else if (u.tipo === 'arquero') danarFormula(state, u, t, CLASSES.arquero.poderHabilidad, hab.nombre);
         else if (u.tipo === 'clerigo') {
@@ -1976,7 +2006,7 @@
         revisarVictoria(state);
         if (state.winner === null) {
           state.log.push(etiqueta(u) +
-            ' ya usó su habilidad: aún puede moverse o terminar su turno.');
+            ' ✓ Fase de ataque confirmada (habilidad): aún puede moverse o terminar su turno.');
         }
       }
       return { ok: true,
@@ -2246,11 +2276,8 @@
         aplicarAccion(state, team, { type: 'move', unitId: mejor.unitId, x: mejor.move.x, y: mejor.move.y });
       }
       var actor = unidad(state, mejor.unitId);
-      // 8.12: si el ataque de oportunidad la tumbó al entrar en
-      // el área enemiga, su activación ya terminó y el turno ya
-      // pasó: no intenta atacar muerta ni fuera de turno.
       if (!actor.vivo || state.winner !== null || state.turn !== team) {
-        return { ok: true, oportunidad: true };
+        return { ok: true };
       }
       var resultadoIA = aplicarAccion(state, team, {
         type: mejor.explode ? 'explode' : (mejor.ability ? 'ability' : 'attack'),
@@ -2277,8 +2304,7 @@
                  (Math.abs(pos.x - b.x) + Math.abs(pos.y - b.y));
         })[0];
         var posAtq = posicionAtaque({ x: pos.x, y: pos.y }, cercano);
-        var score = (actual - d) * 10 - d -
-          (peligroOportunidad(state, u, pos.x, pos.y) ? 22 : 0) +
+        var score = (actual - d) * 10 - d +
           (d <= CLASSES[u.tipo].alcance && posAtq === 'espalda' ? 12 : 0) +
           (torreEn(state, pos.x, pos.y) &&
             torreEn(state, pos.x, pos.y).team !== team ? 26 : 0);
@@ -2352,7 +2378,7 @@
       tamano: units.filter(function (u) { return u.team === 0; }).length,
       limiteTurnos: puzzle.limite, puzzle: puzzle.id, objetivo: puzzle.objetivo,
       movedUnitId: null, attackedUnitId: null, defensaPendienteId: null, undo: null, winner: null, repeticiones: {},
-      pasesSeguidos: 0, primerEquipoPase: null, oportunidadUsada: {},
+      pasesSeguidos: 0, primerEquipoPase: null,
       rng: (semilla || 1234567) >>> 0,
       log: ['🧩 Reto: ' + puzzle.nombre + '. ' + puzzle.desc]
     };
@@ -2361,6 +2387,7 @@
   }
 
   var api = {
+    NOMBRE_JUEGO: NOMBRE_JUEGO, HISTORIAS: HISTORIAS,
     BOARD: BOARD, CLASSES: CLASSES, ORDEN: ORDEN, ESPECIALES: ESPECIALES, TODAS: TODAS,
     BASICAS: BASICAS, AVANZADAS: AVANZADAS, ELITES: ELITES,
     NIVELES_USUARIO: NIVELES_USUARIO, etapaIA: etapaIA,
@@ -2385,7 +2412,10 @@
     patronEspecial: patronEspecial, descripcionAtaque: descripcionAtaque,
     casillasPatronEspecial: casillasPatronEspecial,
     casillasPatron: casillasPatron, victimasPatron: victimasPatron,
-    enAreaAtaque: enAreaAtaque, peligroOportunidad: peligroOportunidad,
+    enAreaAtaque: enAreaAtaque, esAdyacente: esAdyacente,
+    probabilidadBloqueo: probabilidadBloqueo,
+    TABLA_BLOQUEO: TABLA_BLOQUEO,
+    fasesActivacion: fasesActivacion,
     esDanoVerdadero: esDanoVerdadero,
     danoPatron: danoPatron,
     victimasCasillaVacia: victimasCasillaVacia,
